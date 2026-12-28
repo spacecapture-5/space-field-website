@@ -65,6 +65,9 @@ export default function LocationsLandingPage() {
             <p className="text-lg text-slate-600 leading-relaxed">
               AI-powered field inspection software built for local regulations, compliance, and workflows. Find your region below.
             </p>
+            <p className="mt-4 text-sm text-slate-500 leading-relaxed">
+              Browse state coverage across the United States and city guides for international project teams. Each local page highlights planning considerations; confirm current permit and inspection requirements with the authority responsible for your project.
+            </p>
           </div>
         </section>
 
