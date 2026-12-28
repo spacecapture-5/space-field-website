@@ -6,6 +6,7 @@ import { GLOSSARY_TERMS } from "@/lib/glossary-data";
 import { LOCATION_DATA } from "@/lib/location-data";
 import { INDEXED_LOCATIONS } from "@/lib/indexed-locations";
 import { CAREERS_ROLES } from "@/lib/careers-data";
+import { isGlossaryIndexable } from "@/lib/glossary-data";
 
 const BASE_URL = "https://spacecapture.ai";
 
@@ -78,7 +79,7 @@ function getDynamicRoutes(): string[] {
 	}
 
 	for (const term of GLOSSARY_TERMS) {
-		routes.push(`/glossary/${term.slug}`);
+		if (isGlossaryIndexable(term)) routes.push(`/glossary/${term.slug}`);
 	}
 
 	for (const slug of Object.keys(LOCATION_DATA)) {
