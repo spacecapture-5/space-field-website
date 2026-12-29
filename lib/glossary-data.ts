@@ -6,6 +6,8 @@ export type GlossaryTerm = {
   slug: string;
   details: string;
   relatedSlugs?: string[];
+  publishedAt?: string;
+  updatedAt?: string;
 };
 
 // --- Inspection Terms ---
@@ -2521,9 +2523,531 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   ...managementTerms,
 ];
 
+const CONTENT_PUBLISHED_AT = "2026-11-29"; // tracked content edit in git history
+const PRIORITY_RELATED: Record<string, string[]> = {
+  "cost-plus": ["unit-price", "lump-sum", "construction-contract", "change-order"],
+  warranty: ["construction-defect", "punch-list", "deficiency", "inspection-report"],
+  "confined-space": ["jsa", "lockout-tagout", "excavation-safety", "osha", "ppe"],
+  "fall-protection": ["scaffolding-safety", "confined-space", "ppe", "osha", "site-safety-inspection"],
+  "gantt-chart": ["critical-path", "look-ahead", "three-week-look", "construction-management"],
+  "construction-contract": ["change-order", "rfi", "submittal", "cost-plus", "warranty"],
+  "construction-project-manager": ["construction-management", "general-contractor", "daily-log", "change-order"],
+  "general-contractor": ["construction-management", "subcontractor", "construction-project-manager", "construction-contract"],
+  "construction-defect": ["defect-detection", "punch-list", "warranty", "non-conformance"],
+  osha: ["ppe", "toolbox-talk", "site-safety-inspection", "confined-space", "fall-protection"],
+  "work-order": ["facility-management", "inspection-report", "corrective-action", "daily-log"],
+  "lean-construction": ["construction-management", "bim", "look-ahead", "vdc"],
+  "green-building": ["sustainable-construction", "leed-certification", "bim", "building-inspection"],
+  ppe: ["site-inspection", "toolbox-talk", "osha", "fall-protection", "confined-space"],
+  "computer-vision": ["defect-detection", "ai-defect-analysis", "bim", "inspection-report"],
+  "change-order": ["rfi", "construction-contract", "submittal", "cost-plus", "daily-log"],
+  bim: ["digital-twin", "bim-360", "4d-bim", "as-built", "vdc"],
+};
+
+// Editorial expansions for priority terms reported as thin. Dates reflect the
+// source content history; updatedAt is advanced when an entry is substantively revised.
+const PRIORITY_DETAILS: Record<string, string> = {
+  "cost-plus": `## What is a cost-plus contract?
+
+A cost-plus contract reimburses a builder for defined project costs and pays an additional fee for overhead and profit. The agreement must say which costs are reimbursable, how the fee is calculated, what records the owner may inspect, and who can authorize commitments. Common fee structures include a fixed fee, a percentage of allowable cost, or an incentive tied to agreed targets. The label alone does not settle these details; the signed contract and its exhibits do.
+
+## Why it matters on field projects
+
+Because the final price depends on actual work and purchases, both parties need timely visibility into quantities, labor, equipment, invoices, and scope changes. Field records connect spending to the work that caused it. Dated photos, daily reports, delivery tickets, inspection results, and approved direction help distinguish necessary project cost from rework, unrelated work, or unsupported charges. Clear records also help the team forecast the likely final cost while work is underway.
+
+## How to document and verify costs
+
+1. Confirm the contract’s reimbursable-cost rules, fee basis, and approval limits before work starts.
+2. Record labor, equipment, material receipts, work location, date, and the activity supported.
+3. Link each cost to a schedule activity, work order, or approved change when practical.
+4. Compare invoices and quantities with delivery records and field observations; flag gaps promptly.
+5. Keep original records and a dated decision trail for disputed or excluded items.
+
+## Common mistakes and review checks
+
+Do not treat every invoice as automatically allowable, apply the fee twice, or mix base-scope work with changed work without identifying the boundary. Reviewers commonly check for duplicate charges, missing receipts, inconsistent labor hours, unsupported equipment time, and work performed before required authorization. Resolve questions against the contract rather than assuming a universal rule.
+
+## Example
+
+An owner authorizes a concealed-condition repair on a cost-plus basis. The superintendent records the affected area, before-and-after photos, crew hours, material tickets, and the written direction. The owner can then trace the requested reimbursement to a specific, verified repair.
+
+## Related questions
+
+**How is it different from lump sum?** A lump-sum price is generally fixed for defined scope; cost-plus reimburses eligible actual costs plus the agreed fee. **What protects the owner?** Defined cost rules, review rights, authorization thresholds, and consistent field records.`,
+  warranty: `## What is a construction warranty?
+
+A construction warranty is a promise in a contract or other applicable document to address specified defects or failures for a defined period or under stated conditions. Coverage, exclusions, notice deadlines, remedies, and start dates vary by contract, product, jurisdiction, and project. A warranty is not the same as a general promise that every future problem will be repaired. Teams should use the project’s actual warranty documents and obtain professional advice when interpreting disputed obligations.
+
+## Why warranty records matter in the field
+
+Warranty work often occurs after the original crew has demobilized and site conditions have changed. Reliable handover records help the owner identify the installed product, location, acceptance date, responsible trade, maintenance requirements, and any unresolved punch-list item. A clear issue history also helps distinguish a workmanship concern from damage, normal wear, maintenance, or an excluded condition.
+
+## How to document a potential claim
+
+1. Locate the applicable contract, product warranty, closeout submittal, and notice procedure.
+2. Record the date discovered, exact location, observed symptom, and affected components.
+3. Take overview and detail photos with scale or context where useful; avoid disturbing evidence.
+4. Note weather, operating conditions, maintenance history, and any immediate protective action.
+5. Notify the designated party using the required channel and preserve acknowledgement and follow-up.
+6. Track inspection, proposed repair, completion evidence, and owner acceptance separately.
+
+## Mistakes and inspection checks
+
+Common problems include reporting late, describing a symptom without locating it, discarding failed material, or making an undocumented repair before the responsible parties can inspect. Reviewers look for a traceable notice date, evidence of the condition, relevant maintenance history, and a documented closeout decision. Never promise that a condition is covered before the governing documents are reviewed.
+
+## Example
+
+A roof leak appears months after turnover. The facilities lead logs the room, weather, ceiling stain, and first observation date, then submits the notice through the contract channel and attaches photos and the roof closeout records.
+
+## Related questions
+
+**When does a warranty begin?** The governing document may use substantial completion, acceptance, installation, or another trigger. **Should a suspected defect be repaired immediately?** Protect people and property, document the condition, and coordinate urgent work while preserving evidence when feasible.`,
+  "confined-space": `## What is a confined space?
+
+A confined space is an area large enough for a worker to enter, with limited or restricted entry or exit and that is not designed for continuous occupancy. Whether a space is permit-required depends on hazards and the applicable safety rules. Tanks, vaults, pits, manholes, and some utility structures may meet the definition, but the name of a space alone does not determine its classification. A competent person must evaluate the actual configuration and hazards under the rules that apply to the project.
+
+## Why it matters on construction sites
+
+Entry can expose workers to hazardous atmospheres, engulfment, entrapment, mechanical energy, or difficult rescue conditions. These hazards can change during the task as coatings, welding, cleaning agents, adjacent work, or ventilation affect the space. A normal-looking opening is not evidence that the interior is safe. Planning must address the work, the people entering, attendant duties, communication, isolation, and rescue before entry begins.
+
+## Field verification checklist
+
+1. Identify and label the space; document its access points and connected systems.
+2. Have the responsible qualified person classify the space and identify hazards for the planned task.
+3. Review the entry procedure, permit requirements, isolation and lockout steps, and rescue plan.
+4. Verify the trained entrant, attendant, entry supervisor, communication method, and available equipment.
+5. Check that required atmospheric testing is performed with suitable, maintained equipment and recorded as required.
+6. Confirm ventilation and ongoing monitoring controls where specified; stop and exit if conditions change.
+7. Close the permit and record conditions, personnel, readings, interruptions, and lessons learned.
+
+## Common mistakes and inspector focus
+
+Treating a gas reading as a complete hazard assessment, relying on an untested monitor, leaving an attendant with conflicting duties, or assuming emergency services can perform a timely rescue are serious planning gaps. Inspectors commonly look for classification, training, permits where required, testing records, isolation, and a workable rescue arrangement. Follow the applicable regulation and site program.
+
+## Example
+
+Before a crew enters a valve vault, the supervisor confirms the classification, isolates connected energy, checks the permit and rescue arrangement, and records the required atmospheric readings. A change in reading triggers exit and reassessment.
+
+## Related questions
+
+**Is every confined space permit-required?** No; classification depends on the space’s hazards and applicable rules. **Can a worker enter to perform a quick check?** Task duration does not remove entry hazards or required controls.`,
+  "fall-protection": `## What is fall protection?
+
+Fall protection describes the systems and work practices used to prevent a person from falling or to reduce the consequences of a fall. Depending on the task and applicable rules, this may include guardrails, covers, safety nets, personal fall arrest systems, positioning systems, or restraint. The right control depends on the work surface, exposure, equipment, anchorage, distance, and rescue arrangements. A harness by itself is not a complete fall-protection system.
+
+## Why it matters on active projects
+
+Edges, openings, ladders, scaffolds, roofs, and temporary work platforms change as construction progresses. A control that was adequate yesterday may be missing after a trade removes a guardrail or creates a new opening. Planning should match controls to the task and coordinate changes among trades so workers do not inherit an unprotected exposure.
+
+## How to verify controls in the field
+
+1. Identify the fall exposure, work height, access route, leading edges, and openings before work starts.
+2. Select the required system under the applicable regulation and site plan; prefer collective protection where suitable.
+3. Inspect guardrails, covers, connectors, harnesses, lifelines, and anchorages before use according to manufacturer and site requirements.
+4. Confirm compatibility, clearance, swing-fall risks, and that the anchorage is suitable for the system.
+5. Brief workers on limits, inspection, tie-off, and how to report damaged or changed conditions.
+6. Provide a specific rescue plan and equipment when personal fall arrest is used.
+7. Recheck controls after weather, relocation, modification, or trade handoff.
+
+## Frequent errors and inspector checks
+
+Common failures include attaching to an unverified anchor, using damaged equipment, leaving openings uncovered, removing rails without authorization, and having no rescue plan. Inspectors check whether the chosen system fits the task, equipment is serviceable, workers are trained, and the site can respond if a fall occurs. Follow the applicable jurisdiction’s thresholds and requirements.
+
+## Example
+
+Before roof work, a foreperson maps the edge exposure, verifies the approved anchors and clearance, checks each worker’s equipment, and confirms how a suspended worker would be retrieved.
+
+## Related questions
+
+**Does a harness alone prevent a fall?** No; it must be used as part of a compatible, inspected system with a suitable anchor and rescue plan. **When should protection be rechecked?** Whenever the work area or setup changes, and at the intervals required by the site program.`,
+  "gantt-chart": `## What is a Gantt chart?
+
+A Gantt chart is a time-based project schedule that displays activities as bars across a calendar. Each activity has a planned start and finish, and may show dependencies, milestones, progress, or assigned teams. It is a communication view of schedule information; it does not make an unrealistic plan achievable by itself. A useful chart is backed by defined scope, credible durations, and clear logic.
+
+## Why it matters on construction projects
+
+Construction work depends on handoffs: a wall cannot be closed before required inspections, and a finish trade may rely on several preceding activities. A chart makes planned sequencing visible to the field and helps teams spot crowded work areas, late prerequisites, and milestone risk. It also gives the team a baseline to compare with actual starts and finishes. The chart should be detailed enough for coordination without pretending that every long-range date is certain.
+
+## How to build and verify the field plan
+
+1. Break scope into observable activities with a location, responsible party, and completion condition.
+2. Record realistic durations and dependencies, including approvals, inspections, procurement, and access constraints.
+3. Identify milestones and the critical sequence; preserve the approved baseline separately from current forecasts.
+4. Ask trade leads to confirm near-term readiness, crew availability, materials, and work-area access.
+5. Update actual dates from field reports and explain variance with its cause and recovery owner.
+6. Review the next few weeks frequently and re-sequence only through the project’s agreed process.
+
+## Mistakes and review checks
+
+Bars without logical ties, hidden calendars, optimistic durations, and progress entered without field evidence make a chart misleading. Reviewers look for a clear data date, a defined baseline, realistic handoffs, and a visible path to key milestones. A late activity should trigger a conversation about cause and effect, not a cosmetic date shift.
+
+## Example
+
+The schedule shows drywall beginning Monday, but the above-ceiling inspection remains open. The superintendent updates the look-ahead, assigns an inspection owner, and records the actual release before confirming the new start.
+
+## Related questions
+
+**Is a Gantt chart the same as a critical-path schedule?** It is a display format; the underlying plan may or may not include valid critical-path logic. **How often should it be updated?** Use the project’s reporting cadence and update near-term work whenever site conditions change.`,
+  "construction-contract": `## What is a construction contract?
+
+A construction contract is the agreement that defines the parties, scope, price or pricing method, time, responsibilities, procedures, and remedies for a project. It commonly consists of more than the signed agreement: drawings, specifications, schedules, exhibits, addenda, and later authorized changes may all form part of the contract documents. The document’s order-of-precedence clause and applicable law govern conflicts; field teams should not assume that an informal note changes contractual obligations.
+
+## Why it matters on the jobsite
+
+The contract gives the team a shared reference for what work is included, who must provide it, what quality is required, and how questions or changes are handled. When a condition differs from the documents, timely notice and traceable direction can prevent crews from proceeding on conflicting assumptions. Field evidence also helps connect completed work, inspections, payment records, and closeout deliverables to the agreed scope.
+
+## How to verify scope and record decisions
+
+1. Confirm the current executed agreement and complete document set, including revision dates.
+2. Identify the applicable drawing, specification section, location, and responsible trade for the work.
+3. Route ambiguity through the designated RFI or clarification process before affected work proceeds.
+4. Record site direction, approvals, meeting decisions, and any resulting change with dates and participants.
+5. Link inspections, photos, submittals, and punch items to the relevant requirement.
+6. Keep superseded documents visibly controlled so crews do not build from an obsolete revision.
+
+## Common mistakes and what reviewers check
+
+Verbal direction without a written follow-up, relying on an outdated plan, and treating an RFI response as a price authorization can create disputes. Reviewers look for executed documents, current revisions, notice compliance, authorized signatures, and a clear chain from changed condition to approved scope. Interpretation questions belong with the project’s authorized contract administrators.
+
+## Example
+
+A pipe route conflicts with a beam shown on the current plan. The foreperson records the location and photos, submits an RFI, and waits for documented direction before closing the ceiling.
+
+## Related questions
+
+**Do meeting minutes amend a contract?** Their effect depends on the agreement and authorization process. **Where should a scope change be recorded?** Use the contract’s formal change procedure and keep field evidence with the approved record.`,
+  "construction-project-manager": `## What does a construction project manager do?
+
+A construction project manager coordinates the project’s scope, schedule, cost, quality, safety interfaces, communication, and delivery obligations. The exact authority varies by owner, contract, and company. The role commonly connects designers, trade partners, field supervision, suppliers, and the client so decisions reach the people doing the work and unresolved issues have a clear owner.
+
+## Why the role matters in field delivery
+
+Plans and cost reports only help when they reflect actual site conditions. Project managers need reliable information about completed work, inspections, constraints, changes, procurement, and open deficiencies. A consistent field record lets them distinguish a genuine delay from missing information, track decision deadlines, and coordinate work without losing the context behind a status update.
+
+## Practical field coordination routine
+
+1. Confirm the current scope, schedule baseline, priorities, and decision authority with the project team.
+2. Review daily reports and site observations for safety, access, quality, labor, and material constraints.
+3. Assign each issue an accountable owner, due date, location, and closure evidence.
+4. Coordinate RFIs, submittals, inspections, and changes early enough to protect upcoming work.
+5. Compare reported progress with verified work and document the basis for forecasts.
+6. Share decisions with affected trades and confirm they are using the current approved information.
+7. Review unresolved risk and closeout requirements routinely with the superintendent and owner.
+
+## Mistakes and inspection focus
+
+Common weaknesses include treating an unverified percentage complete as fact, allowing decisions to remain ownerless, and reporting a problem without its location or consequence. Project reviews look for a current issue log, traceable approvals, clear responsibility, and alignment between schedule, cost, and field evidence. Safety duties remain with the roles assigned by the project and law.
+
+## Example
+
+An inspection hold threatens a scheduled pour. The manager confirms the prerequisite, assigns the inspection request, notifies affected trades, and updates the forecast only after the release is documented.
+
+## Related questions
+
+**Is the project manager the superintendent?** They are distinct roles on many projects, though responsibilities can overlap by organization. **What makes a useful status update?** A verified condition, its impact, next action, owner, and decision date.`,
+  "general-contractor": `## What is a general contractor?
+
+A general contractor (GC) is the firm engaged to coordinate and perform a defined portion or all of the construction work under its agreement with the owner. The GC may self-perform work and commonly coordinates subcontractors, suppliers, site logistics, schedule interfaces, quality processes, and project communication. The contract and local licensing rules determine the actual responsibilities; the title alone does not establish every duty.
+
+## Why the GC’s field coordination matters
+
+Many project problems occur at trade boundaries: one crew finishes an area, another needs access, and an inspection or material release sits between them. The GC helps make these handoffs visible and coordinates sequencing, site rules, and documentation so the work can proceed safely and against current requirements. Clear records also help the owner see what has been completed and what still needs action.
+
+## Field coordination checklist
+
+1. Confirm each trade’s contracted scope, exclusions, submittals, and interfaces.
+2. Communicate current drawings, specifications, site access, and safety requirements before mobilization.
+3. Coordinate look-ahead plans with procurement, inspections, permits, and work-area readiness.
+4. Record daily conditions, deliveries, progress, disruptions, and instructions with dates and locations.
+5. Inspect work at agreed hold points and route deficiencies to the responsible party with clear evidence.
+6. Track changes through the authorized process and separate proposed work from approved work.
+7. Verify closeout documents, training, warranties, and outstanding items before turnover.
+
+## Common mistakes and review checks
+
+Unclear scope boundaries, undocumented direction, outdated plans, and uncoordinated trade access can lead to rework or unsafe conditions. Owners and inspectors look for qualified supervision, current documents, evidence that hold points were respected, and a traceable path from observation to corrective action. Exact obligations remain contract- and jurisdiction-specific.
+
+## Example
+
+Before a ceiling closure, the GC confirms MEP rough-in inspections are complete, records the release, and coordinates the drywall crew’s access and current drawing set.
+
+## Related questions
+
+**Does a GC always self-perform work?** No; many GCs subcontract some or most trade work. **Who controls a subcontractor’s scope?** The applicable agreements and project authority define the relationship and responsibilities.`,
+  "construction-defect": `## What is a construction defect?
+
+A construction defect is a condition in completed or in-progress work that may fail to meet an applicable contract requirement, approved drawing, specification, code, or accepted workmanship standard. A visible imperfection is not automatically a legally established defect; context, tolerance, cause, and governing requirements matter. The practical first step is to describe the observed condition accurately and preserve enough evidence for qualified review.
+
+## Why prompt field records matter
+
+Early, specific records help the team locate the condition, understand whether it is isolated or repeated, protect adjacent work, and assign a responsible investigation. They also provide a baseline before correction changes the evidence. Linking the observation to a drawing revision, room or grid, inspection result, and trade helps the team determine whether the issue is incomplete work, damage, a coordination conflict, or a requirement mismatch.
+
+## How to document and verify a condition
+
+1. Record the exact location, date, trade, activity, and requirement believed to apply.
+2. Take contextual and close-up photos; include a scale or reference when dimensions matter.
+3. Describe observable facts separately from suspected cause or proposed remedy.
+4. Protect people and property, then notify the responsible project parties using the agreed process.
+5. Track disposition, approved corrective method, responsible owner, and target date.
+6. Reinspect the completed correction against the original requirement and retain closure evidence.
+
+## Common mistakes and inspector checks
+
+Vague labels such as “bad work,” missing location details, premature concealment, and closing an item based only on a contractor’s statement make verification difficult. Inspectors look for the governing criterion, adequate evidence, an appropriate disposition, and documented reinspection. For structural, life-safety, or potentially hazardous conditions, escalate promptly to the qualified professional.
+
+## Example
+
+An inspector observes a misaligned opening. The record cites the drawing detail, grid, measured condition, and photos; the trade proposes a reviewed correction, then the inspector records the recheck and disposition.
+
+## Related questions
+
+**Is every punch-list item a defect?** No; punch lists may include incomplete work or minor closeout tasks. **How is a defect closed?** Record an accepted disposition and evidence that the required correction was verified.`,
+  osha: `## What is OSHA?
+
+The Occupational Safety and Health Administration (OSHA) is the United States federal agency responsible for setting and enforcing many workplace safety and health requirements. Construction employers also need to consider applicable state-plan rules, local requirements, and their own safety programs. OSHA is not a substitute for a competent hazard assessment: a project must identify the conditions and tasks workers actually face and apply the requirements that govern them.
+
+## Why it matters on construction sites
+
+Construction hazards change with each phase, trade, and work area. Employers need to communicate hazards, train workers, provide required protections, and correct unsafe conditions. Field leaders support that work by making observations actionable and keeping records that show what was identified, who was responsible, and whether the correction was verified. A checklist is useful only when it reflects the task and current site conditions.
+
+## Field documentation and verification
+
+1. Identify the task, location, exposed workers, and hazard before work begins.
+2. Check the applicable standard and site plan with the responsible safety professional.
+3. Record the control, person responsible, and any required training, permit, or equipment check.
+4. Capture observations with dates and locations; report imminent or serious concerns promptly through site procedures.
+5. Assign corrective actions and verify closure in the field rather than relying only on a status label.
+6. Preserve required inspection, training, incident, and exposure records under the applicable retention rules.
+
+## Mistakes and inspector focus
+
+Posting a generic policy without task-specific controls, incomplete training records, and correcting a hazard without checking adjacent areas are common gaps. Inspectors may examine the hazard assessment, worker training, equipment condition, required logs, and whether the employer’s response matched the hazard. Requirements differ by task and jurisdiction, so confirm current rules.
+
+## Example
+
+During a site walk, a supervisor finds an unprotected opening. They keep workers clear, arrange an appropriate cover or guardrail, document the area and correction, and check similar openings on the floor.
+
+## Related questions
+
+**Does OSHA approval certify a contractor?** OSHA administers workplace safety requirements; project qualifications and licensing are separate matters. **Who should interpret a specific standard?** The employer’s safety professional or qualified counsel can apply the relevant rule to the facts.`,
+  "work-order": `## What is a work order?
+
+A work order is a controlled instruction to perform a defined maintenance, repair, inspection, or service task. It normally identifies the asset or location, requested work, priority, responsible person, due date, required parts or permits, and completion evidence. Organizations use different formats, but the goal is the same: turn a request into an assigned and verifiable task with a clear history.
+
+## Why it matters for field and facility teams
+
+Without an owner and location, a reported issue can remain in an inbox while the condition worsens. A work order creates a shared record from request through completion. On construction and turnover projects, it can also connect inspections, warranty follow-up, corrective actions, and owner operations. Good records support planning and help teams distinguish urgent safety or service needs from routine work.
+
+## How to create and close one well
+
+1. Describe the observed condition and identify the building, room, asset, or grid precisely.
+2. Set priority based on risk, service impact, and the organization’s response rules.
+3. Assign a qualified owner and include access, isolation, permit, and material needs.
+4. Attach useful photos, inspection references, and relevant prior work history.
+5. Record work performed, parts used, readings, time, and any follow-up condition.
+6. Have the appropriate requester or verifier confirm completion before closure.
+
+## Mistakes and review checks
+
+Closing a work order with “done,” combining unrelated locations, or failing to record a safety isolation can make later review impossible. Supervisors look for a specific problem statement, priority rationale, assigned owner, completion evidence, and any remaining risk. Recurring requests should be reviewed for a root cause instead of repeatedly treated as isolated fixes.
+
+## Example
+
+A technician receives a ceiling leak report. The order names the room and asset, includes photos and access notes, records the source found and repair made, and schedules a follow-up check after the next rain.
+
+## Related questions
+
+**Is a work order the same as a change order?** No; a work order assigns a task, while a contract change order formally adjusts agreed project scope, time, or price. **What proves completion?** The required inspection, readings, photos, sign-off, or other defined acceptance evidence.`,
+  "lean-construction": `## What is lean construction?
+
+Lean construction applies lean thinking to the planning and delivery of built work. It aims to increase value for the customer while reducing avoidable waste such as waiting, rework, excess movement, late information, and poorly coordinated handoffs. Lean is a management approach involving people, workflow, and learning; it is not simply a cost-cutting program or a software feature.
+
+## Why it matters in the field
+
+Crews lose productive time when work is released before prerequisites are ready, materials are missing, or decisions arrive late. Lean practices make constraints visible and encourage teams to plan reliable commitments with the people performing the work. The project can then learn from missed commitments and improve its process instead of repeatedly pushing the same problem downstream.
+
+## How teams put it into practice
+
+1. Define what value and successful completion mean for the customer and each work package.
+2. Map the sequence of work and expose handoffs, waiting, rework, and information gaps.
+3. Plan near-term work with trade partners and identify constraints such as access, approvals, labor, and materials.
+4. Release tasks only when prerequisites are addressed and the crew can make a reliable commitment.
+5. Record completed work and reasons for missed commitments without hiding blockers.
+6. Review recurring causes with the team, test a practical improvement, and measure whether it helped.
+
+## Common mistakes and review checks
+
+Calling any schedule compression “lean,” blaming crews for constraints outside their control, and measuring activity instead of completed value undermine the approach. Reviewers look for worker involvement, reliable planning, visible constraints, and evidence that lessons result in changed practice. Lean methods should support safety and quality rather than trade them away.
+
+## Example
+
+A ceiling crew repeatedly waits for inspection releases. The team adds a readiness check to its weekly planning, assigns the request earlier, and tracks whether the handoff becomes dependable.
+
+## Related questions
+
+**Is lean construction a scheduling method?** Scheduling methods can support it, but lean covers broader workflow and continuous improvement. **Does lean mean fewer workers?** Its aim is better value and flow, not a headcount target.`,
+  "green-building": `## What is green building?
+
+Green building is the planning, construction, operation, or renovation of buildings with attention to environmental impacts and occupant performance. Project goals may cover energy and water use, material selection, indoor environmental quality, site effects, resilience, and operations. The term is broad; a project’s actual commitments come from its specifications, owner criteria, applicable codes, and any selected rating system.
+
+## Why field verification matters
+
+Many sustainability goals depend on installed details and documented products. If substitutions, commissioning tasks, or concealed work are not checked at the right time, the team may lose evidence needed to demonstrate that the project met its requirements. Field records connect submittals and design intent to installed materials, test results, inspections, and turnover information.
+
+## How to document project requirements
+
+1. Identify the project’s stated sustainability targets and the contract documents that make them requirements.
+2. Translate each target into a submittal, installation check, test, or closeout record with a responsible owner.
+3. Verify product identity and approved substitutions before installation; retain relevant labels and certificates.
+4. Inspect details while accessible, recording location, result, photos, and any corrective action.
+5. Capture commissioning and performance results using the required method and calibrated equipment where applicable.
+6. Assemble operations manuals, training, warranties, and final evidence for the owner.
+
+## Mistakes and reviewer checks
+
+Assuming a product is sustainable from a marketing label, overlooking installation conditions, or treating a rating goal as proof of every requirement can lead to gaps. Reviewers check the actual criterion, approved product, installation evidence, test method, and record completeness. Certification names and credit rules should be verified against the chosen program and version.
+
+## Example
+
+An energy target requires a specific air barrier detail. The inspector checks the transition before it is concealed, records the location and photos, and tracks a repair to reinspection.
+
+## Related questions
+
+**Does green building always mean certification?** No; projects may set goals without pursuing a rating. **When should evidence be captured?** At submittal, installation, testing, and turnover stages specified by the project.`,
+  ppe: `## What is personal protective equipment?
+
+Personal protective equipment (PPE) is equipment worn or used to reduce exposure to workplace hazards. Construction examples include hard hats, eye and hearing protection, gloves, protective footwear, high-visibility clothing, respirators, and fall-protection equipment. Selection depends on the task, hazard assessment, applicable requirements, and site program. PPE is one layer of protection and does not replace eliminating a hazard or using required engineering controls.
+
+## Why correct selection matters
+
+Equipment must fit the worker, suit the exposure, and work with other equipment. Gloves protective against one material may create a snag risk near rotating machinery; eye protection may need to fit with a respirator. Damaged, expired, contaminated, or poorly adjusted equipment can give a false sense of security. Supervisors need to communicate limitations as well as intended protection.
+
+## Field check before work
+
+1. Review the task hazard assessment and identify required protection for each exposure.
+2. Confirm equipment type, rating, fit, compatibility, and condition before use.
+3. Verify training, inspection, cleaning, storage, and replacement requirements for specialized equipment.
+4. Check that workers know how to wear it and when to stop if it is damaged or ineffective.
+5. Reassess PPE when the material, tool, environment, or task changes.
+6. Record deficiencies and verify replacement before affected work resumes.
+
+## Mistakes and inspector focus
+
+A generic PPE list that ignores the task, shared equipment without fit checks, and continued use of damaged items are common gaps. Inspectors look for hazard-based selection, worker training, serviceable equipment, and enforcement of site requirements. Follow manufacturer instructions and applicable jurisdictional standards.
+
+## Example
+
+Before cutting material, a supervisor checks the exposure assessment, required eye and hearing protection, tool guard, and equipment fit, then removes a damaged face shield from service.
+
+## Related questions
+
+**Does PPE make an unsafe task safe?** No; it is part of a broader control plan. **Who selects required PPE?** The employer’s hazard assessment and applicable rules determine it, with qualified safety input where needed.`,
+  "computer-vision": `## What is computer vision?
+
+Computer vision is a field of computing that enables software to analyze information in images or video. In construction it can help organize visual records, compare conditions, identify patterns, or flag possible issues for human review. A model output is an indication based on its training and input, not automatically a verified measurement, code determination, or accepted inspection result.
+
+## Why it matters for field teams
+
+Projects generate many images across changing locations and stages. Visual analysis can surface items that deserve attention, but camera angle, lighting, distance, obstruction, image quality, and project requirements affect what can be inferred. Teams need a clear process for reviewing flags, recording decisions, and accounting for conditions a system cannot see.
+
+## How to verify visual findings
+
+1. Define the task the system supports and the conditions it cannot assess.
+2. Capture images with date, location, orientation, and relevant project or model reference.
+3. Review flagged results against the actual specification and site condition with a qualified person.
+4. Record whether a finding is confirmed, dismissed, or needs more evidence, including why.
+5. Route confirmed issues through the normal inspection or corrective-action workflow.
+6. Monitor false positives, missed detections, and performance across site conditions.
+
+## Common mistakes and review checks
+
+Treating a model flag as a final decision, using images without location context, and assuming performance transfers unchanged between projects are risky. Reviewers look for a defined use, traceable source imagery, human verification, and a documented path to action. Protect project and worker data under applicable agreements and policies.
+
+## Example
+
+A tool flags a possible façade gap. The inspector checks the original image and model location, visits the elevation, compares the condition with the detail, and records a confirmed deficiency or reason for dismissal.
+
+## Related questions
+
+**Can computer vision replace an inspector?** It can assist specific tasks, but findings need context and verification. **What makes an image useful?** Clear coverage with identifiable location and enough detail for the intended review.`,
+  "change-order": `## What is a construction change order?
+
+A change order is a formal, authorized modification to an existing construction agreement. Depending on the contract, it may adjust scope, price, time, or other terms. A request, field instruction, estimate, or RFI is not automatically an approved change order. The agreement defines who may authorize a change and what documentation, notice, and signatures are required.
+
+## Why field records matter
+
+Changes can begin with an unexpected condition, design clarification, owner request, or coordination issue. If work proceeds before scope and authorization are clear, parties may disagree about what was directed, included, or how it affected schedule. A contemporaneous record ties the issue to location, original requirement, proposed work, cost basis, and decision trail.
+
+## How to document a potential change
+
+1. Record the initiating condition or request with date, location, revision, and photos.
+2. Identify affected scope and parties; separate observed facts from a proposed solution.
+3. Submit required notice and route an RFI or proposal through the contract process.
+4. Document labor, materials, equipment, schedule impact, assumptions, and exclusions.
+5. Obtain written authorization from the designated party before proceeding when required.
+6. Update controlled drawings, budget, schedule, and field instructions after approval.
+7. Verify the changed work and retain inspection and closeout evidence.
+
+## Mistakes and reviewer checks
+
+Starting work on an informal conversation, combining separate changes, and failing to record time impact are frequent dispute sources. Reviewers check the original condition, notice timing, scope description, authorization, pricing support, and evidence of completed work. Emergency procedures may differ; follow the contract and document urgent action promptly.
+
+## Example
+
+An unforeseen utility conflicts with excavation. The team records its position, gives required notice, obtains written authorization for a reroute, then tracks revised work and inspection.
+
+## Related questions
+
+**Is an RFI a change order?** Usually an RFI requests information; a separate authorization may be needed to change contract terms. **Can a change affect time as well as price?** Yes, where supported and approved under the agreement.`,
+  bim: `## What is building information modeling?
+
+Building information modeling (BIM) is a process for creating and using structured digital information about a built asset. A model may include geometry and data about systems, materials, spaces, and project phases. BIM is more than a 3D picture: its usefulness depends on agreed information requirements, authorship, coordination, versions, and intended uses. The project plan should define what each model can be relied on to show.
+
+## Why BIM matters in field delivery
+
+Coordinated model information can help teams understand interfaces, locate elements, plan sequences, and compare installed conditions with design intent. A model may still be incomplete, out of date, or unsuitable for a particular tolerance or acceptance decision. Field teams need a controlled link between model version, drawing references, observed location, and inspection record.
+
+## How to verify model-based work
+
+1. Confirm the approved model, status, revision, coordinate system, and permitted use.
+2. Check that the element or view corresponds to current contract documents and site location.
+3. Use appropriate survey or inspection methods for dimensions; do not infer precision beyond model accuracy.
+4. Record model or drawing reference, location, date, evidence, and reviewer for each finding.
+5. Route discrepancies through coordination or RFI processes and publish approved updates with version control.
+6. At handover, validate required asset data and record what was actually installed.
+
+## Mistakes and review checks
+
+Building from an unapproved model, treating visualization as approval, and failing to reconcile revisions cause rework. Reviewers look for clear model status, information responsibilities, issue tracking, and as-built validation. Model access should respect project permissions and contractual data controls.
+
+## Example
+
+A crew sees a pipe route that appears to conflict with a beam. The coordinator checks the current approved model and drawing, records the grid and evidence, obtains direction, and updates the controlled coordination record.
+
+## Related questions
+
+**Is BIM just 3D modeling?** No; it includes structured information and collaborative processes. **Is a model always the contract document?** The agreement specifies its contractual status and permitted use.`,
+};
+
+const prioritySlugs = new Set(Object.keys(PRIORITY_DETAILS));
+for (const term of GLOSSARY_TERMS) {
+  if (prioritySlugs.has(term.slug)) {
+    term.details += `\n\n${PRIORITY_DETAILS[term.slug]}`;
+    term.relatedSlugs = PRIORITY_RELATED[term.slug];
+    term.publishedAt = CONTENT_PUBLISHED_AT;
+    term.updatedAt = "2026-12-28";
+  }
+}
+
 // Helper to lookup by slug
 export const getGlossaryTerm = (slug: string): GlossaryTerm | undefined =>
   GLOSSARY_TERMS.find((t) => t.slug === slug);
+
+export function isGlossaryIndexable(term: Pick<GlossaryTerm, "definition" | "details" | "relatedSlugs">): boolean {
+  const wordCount = `${term.definition} ${term.details}`.replace(/[#*`]/g, " ").trim().split(/\s+/).filter(Boolean).length;
+  const headings = (term.details.match(/^##?\s/gm) ?? []).length;
+  return wordCount >= 400 && headings >= 3 && (term.relatedSlugs?.length ?? 0) >= 3;
+}
 
 // Group by category for the home page
 export const GLOSSARY_BY_CATEGORY: Record<string, GlossaryTerm[]> =

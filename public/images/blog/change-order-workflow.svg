@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Construction change order process: trigger, document, price, approve, build and log">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="0.55" stop-color="#101c36"/>
+      <stop offset="1" stop-color="#131b3d"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#182744"/>
+      <stop offset="1" stop-color="#111b30"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="1120" cy="620" r="180" fill="#6366f1" opacity="0.10"/>
+  <circle cx="70" cy="80" r="160" fill="#22d3ee" opacity="0.07"/>
+
+  <rect x="64" y="46" width="242" height="34" rx="17" fill="#232b5c"/>
+  <text x="80" y="68" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="#a5b4fc">SPACECAPTURE FIELD GUIDE</text>
+  <text x="64" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="42" font-weight="800" fill="#f1f5f9">Change order process</text>
+  <text x="64" y="168" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#94a3b8">Record scope, cost, and time before work proceeds</text>
+
+  <!-- top flow band -->
+  <rect x="59" y="218" width="1082" height="6" rx="3" fill="#2a3c61"/>
+
+  <!-- 5 cards -->
+  <g>
+    <rect x="59" y="250" width="196" height="222" rx="18" fill="url(#card)" stroke="#2b3f61"/>
+    <circle cx="95" cy="288" r="22" fill="url(#accent)"/>
+    <text x="95" y="295" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" fill="#081226">1</text>
+    <text x="128" y="295" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#f1f5f9">Trigger</text>
+    <text x="82" y="338" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">Field condition, owner</text>
+    <text x="82" y="358" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">directive, design gap,</text>
+    <text x="82" y="378" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">or scope change.</text>
+    <text x="82" y="418" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#7dd3fc">CATCH IT EARLY</text>
+  </g>
+  <g>
+    <rect x="280" y="250" width="196" height="222" rx="18" fill="url(#card)" stroke="#2b3f61"/>
+    <circle cx="316" cy="288" r="22" fill="url(#accent)"/>
+    <text x="316" y="295" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" fill="#081226">2</text>
+    <text x="349" y="295" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#f1f5f9">Document</text>
+    <text x="303" y="338" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">Scope, location, photos,</text>
+    <text x="303" y="358" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">drawings, and schedule</text>
+    <text x="303" y="378" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">impact.</text>
+    <text x="303" y="418" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#7dd3fc">FACTS FIRST</text>
+  </g>
+  <g>
+    <rect x="501" y="250" width="196" height="222" rx="18" fill="url(#card)" stroke="#2b3f61"/>
+    <circle cx="537" cy="288" r="22" fill="url(#accent)"/>
+    <text x="537" y="295" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" fill="#081226">3</text>
+    <text x="570" y="295" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#f1f5f9">Price</text>
+    <text x="524" y="338" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">Labor, material,</text>
+    <text x="524" y="358" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">equipment, and added</text>
+    <text x="524" y="378" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">time.</text>
+    <text x="524" y="418" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#7dd3fc">SHOW THE MATH</text>
+  </g>
+  <g>
+    <rect x="722" y="250" width="196" height="222" rx="18" fill="url(#card)" stroke="#2b3f61"/>
+    <circle cx="758" cy="288" r="22" fill="url(#accent)"/>
+    <text x="758" y="295" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" fill="#081226">4</text>
+    <text x="791" y="295" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#f1f5f9">Approve</text>
+    <text x="745" y="338" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">Confirm authority and</text>
+    <text x="745" y="358" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">signatures in writing</text>
+    <text x="745" y="378" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">before work starts.</text>
+    <text x="745" y="418" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#7dd3fc">WRITTEN APPROVAL</text>
+  </g>
+  <g>
+    <rect x="943" y="250" width="198" height="222" rx="18" fill="url(#card)" stroke="#22d3ee"/>
+    <circle cx="979" cy="288" r="22" fill="url(#accent)"/>
+    <text x="979" y="295" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" fill="#081226">5</text>
+    <text x="1012" y="295" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#f1f5f9">Build &amp; log</text>
+    <text x="966" y="338" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">Proceed as approved and</text>
+    <text x="966" y="358" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">keep the change log</text>
+    <text x="966" y="378" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">current.</text>
+    <text x="966" y="418" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#7dd3fc">UPDATE THE RECORD</text>
+  </g>
+
+  <!-- arrows -->
+  <g fill="#22d3ee">
+    <path d="M261 361 l14 9 -14 9 z"/>
+    <path d="M482 361 l14 9 -14 9 z"/>
+    <path d="M703 361 l14 9 -14 9 z"/>
+    <path d="M924 361 l14 9 -14 9 z"/>
+  </g>
+
+  <!-- warning strip -->
+  <rect x="59" y="506" width="527" height="96" rx="16" fill="#1a2238" stroke="#3b4a6b"/>
+  <text x="84" y="542" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#fbbf24">RFI answer ≠ cost authorization</text>
+  <text x="84" y="568" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#b9c6d9">A response to an RFI does not automatically</text>
+  <text x="84" y="588" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#b9c6d9">authorize extra cost. Follow the contract process.</text>
+
+  <rect x="606" y="506" width="535" height="96" rx="16" fill="#0f2138" stroke="#1f3a5c"/>
+  <rect x="606" y="506" width="8" height="96" rx="4" fill="url(#accent)"/>
+  <text x="636" y="542" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#7dd3fc">Change log essentials</text>
+  <text x="636" y="568" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#c3d0e2">Number  ·  Description  ·  Cost impact  ·  Schedule impact</text>
+  <text x="636" y="588" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#c3d0e2">Status  ·  Approver  ·  Approval date</text>
+</svg>

@@ -17,11 +17,13 @@ import Link from 'next/link';
 import StructuredData from '@/components/seo/StructuredData';
 import { getLocalBusinessSchema } from '@/components/seo/LocalBusinessSchema';
 import { getServiceSchema } from '@/components/seo/ServiceSchema';
+import { getFaqSchema } from '@/components/seo/FaqSchema';
 import {
   buildBreadcrumbsFromPath,
   getBreadcrumbListSchema,
 } from '@/components/seo/BreadcrumbListSchema';
 
+const LOCATION_SOCIAL_IMAGE = '/images/hero-optimized.webp';
 
 
 interface Props {
@@ -60,7 +62,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: 'SpaceCapture',
       images: [
         {
-          url: location.image,
+          url: LOCATION_SOCIAL_IMAGE,
           width: 1200,
           height: 630,
           alt: location.heroTitle,
@@ -114,13 +116,14 @@ export default async function LocationPage({ params }: Props) {
   const breadcrumbSchema = getBreadcrumbListSchema(
     buildBreadcrumbsFromPath(`/locations/${location.slug}`)
   );
+  const faqSchema = location.faqs?.length ? getFaqSchema(location.faqs) : null;
 
   return (
     <main className="w-full overflow-x-hidden pt-20">
       <StructuredData
         data={{
           '@context': 'https://schema.org',
-          '@graph': [localBusinessSchema, serviceSchema, breadcrumbSchema],
+          '@graph': [localBusinessSchema, serviceSchema, breadcrumbSchema, ...(faqSchema ? [faqSchema] : [])],
         }}
       />
 
@@ -282,6 +285,35 @@ export default async function LocationPage({ params }: Props) {
         </div>
       </section>
 
+      {location.regionalGuidance?.length ? (
+        <section className="py-16 bg-slate-50 border-y border-slate-200">
+          <div className="container mx-auto px-4 max-w-4xl space-y-10">
+            {location.regionalGuidance.map((section) => (
+              <article key={section.title}>
+                <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-4">{section.title}</h2>
+                <p className="text-lg text-slate-700 leading-relaxed">{section.content}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {location.faqs?.length ? (
+        <section className="py-16 bg-white border-t border-slate-100">
+          <div className="container mx-auto px-4 max-w-4xl">
+            <h2 className="text-3xl font-bold text-slate-900 mb-8">Local inspection questions</h2>
+            <div className="space-y-6">
+              {location.faqs.map((faq) => (
+                <article key={faq.question}>
+                  <h3 className="text-xl font-semibold text-slate-900">{faq.question}</h3>
+                  <p className="mt-2 leading-relaxed text-slate-700">{faq.answer}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
       {/* Local Workflow Planning Guide */}
       <section className="py-20 bg-white border-t border-slate-100">
         <div className="container mx-auto max-w-4xl px-4">
@@ -292,27 +324,21 @@ export default async function LocationPage({ params }: Props) {
             Planning a Field Inspection in {location.city}
           </h2>
           <p className="mt-4 leading-relaxed text-slate-600">
-            Inspection needs vary by asset, project type and local requirements. Start each visit by identifying the site, the work area and the purpose of the inspection. Teams in {regionLabel} can use this page's local references as a planning prompt, then confirm the current checklist and acceptance criteria with the project owner and relevant local authority. This information is general workflow guidance, not legal or engineering advice.
+            Use the project’s approved plans, permit conditions, inspection schedule, and acceptance criteria to scope each visit. Local references here are planning prompts; verify current requirements with the local authority and the project’s qualified professionals. This page is general workflow information, not legal or engineering advice.
           </p>
           <ol className="mt-7 space-y-4 list-decimal pl-6 marker:font-bold marker:text-indigo-700">
             <li className="pl-1 text-slate-700">
-              <strong>Set the scope:</strong> Identify the {location.city} site, the assets or areas to inspect, the responsible inspector and the project procedure that governs the visit.
+              <strong>Confirm authority and scope:</strong> Record the site, permit, approving authority, applicable plan revision, inspection purpose, and responsible reviewer.
             </li>
             <li className="pl-1 text-slate-700">
-              <strong>Choose relevant checks:</strong> Review local compliance references and industry considerations listed above. Apply only those that fit the asset, permit, contract and inspection purpose.
+              <strong>Inspect at the right stage:</strong> Check the work while it is visible, note weather or access limits, and connect each observation to a location and requirement.
             </li>
             <li className="pl-1 text-slate-700">
-              <strong>Capture evidence:</strong> Record the location, observation, date and useful photos. Note inaccessible areas, weather or visibility conditions that limit what the inspector could verify.
-            </li>
-            <li className="pl-1 text-slate-700">
-              <strong>Review and route:</strong> Have the authorized reviewer confirm the observation against the project's criteria, assign follow-up when required and document the next step.
-            </li>
-            <li className="pl-1 text-slate-700">
-              <strong>Keep the history:</strong> Retain the original capture and later review or closeout records according to the organization's retention and privacy policies.
+              <strong>Close the loop:</strong> Route findings to the authorized owner, record the disposition and reinspection, and retain evidence under project policy.
             </li>
           </ol>
           <div className="mt-8 rounded-xl border border-slate-200 bg-slate-50 p-6">
-            <h3 className="text-xl font-bold text-slate-900">Local topics to review in {location.city}</h3>
+            <h3 className="text-xl font-bold text-slate-900">Local topics to confirm in {location.city}</h3>
             <p className="mt-2 leading-relaxed text-slate-600">
               The following page details provide starting points for a project discussion. They do not establish which rule applies to a particular site or confirm that a project is compliant.
             </p>

@@ -66,12 +66,9 @@ const CaseStudyPage = () => {
             <p className="text-slate-500">Drag the slider to compare the site state before and after implementation.</p>
          </div>
 
-         {/* Note: In a real implementation, we would use real case study photos. 
-             Here using placeholders that represent a "Messy Construction Site" and a "Clean Construction Site".
-             Google Placeholder images used for demonstration. */}
-         <BeforeAfterSlider 
-            beforeImage="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=2070&auto=format&fit=crop" // Messy/Busy construction
-            afterImage="https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=2031&auto=format&fit=crop"  // Clean/Architectural/Structured
+          <BeforeAfterSlider 
+             beforeImage="/images/construction.webp"
+             afterImage="/images/facility.webp"
             beforeLabel="Before: Unmanaged Clutter"
             afterLabel="After: AI-Organized Site"
             altText="Construction Site Comparison"

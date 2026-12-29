@@ -2,7 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { getGlossaryTerm, GLOSSARY_TERMS } from "@/lib/glossary-data";
+import { getGlossaryTerm, GLOSSARY_TERMS, isGlossaryIndexable } from "@/lib/glossary-data";
 import StructuredData from "@/components/seo/StructuredData";
 import {
   getArticleSchema,
@@ -41,12 +41,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     alternates: {
       canonical: `https://spacecapture.ai/glossary/${slug}`,
     },
+    robots: { index: isGlossaryIndexable(term), follow: true },
     openGraph: {
       type: "article",
       title: `What Is ${term.term}? | SpaceCapture Glossary`,
       description: term.metaDescription || term.definition,
       url: `https://spacecapture.ai/glossary/${slug}`,
       siteName: "SpaceCapture",
+      publishedTime: term.publishedAt,
+      modifiedTime: term.updatedAt ?? term.publishedAt,
+      authors: ["Bibin Prathap"],
     },
   };
 }
@@ -63,12 +67,15 @@ export default async function GlossaryTermPage({ params }: PageProps) {
     .map((slug) => getGlossaryTerm(slug))
     .filter((t): t is NonNullable<typeof t> => Boolean(t));
 
-  const datePublished = "2026-01-01";
+  const datePublished = term.publishedAt ?? "2026-11-29";
   const articleSchema = getArticleSchema({
     headline: `What Is ${term.term}?`,
     description: term.definition,
     url: `https://spacecapture.ai/glossary/${slug}`,
     datePublished,
+    dateModified: term.updatedAt ?? datePublished,
+    authorName: "Bibin Prathap",
+    authorUrl: "https://spacecapture.ai/about-us",
     category: term.category,
     keywords: [term.term, term.category, "glossary"],
   });
@@ -124,17 +131,11 @@ export default async function GlossaryTermPage({ params }: PageProps) {
         )}
 
         <section className="not-prose mt-12 pt-8 border-t border-slate-200">
+          <h2 className="text-xl font-bold text-slate-900">Explore this topic</h2>
           <p className="text-slate-700">
-            Looking for software that helps your team capture these
-            inspections in the field? See our{" "}
-            <Link href="/field-inspection-software" className="text-indigo-600 underline">
-              field inspection software
-            </Link>{" "}
-            or{" "}
-            <Link href="/construction-inspection-software" className="text-indigo-600 underline">
-              construction inspection software
-            </Link>
-            .
+            {serviceContext(term.slug)} Browse the <Link href="/glossary" className="text-indigo-600 underline">construction glossary</Link>, or see how teams use{" "}
+            <Link href="/field-inspection-software" className="text-indigo-600 underline">field inspection software</Link>{" "}
+            and <Link href="/construction-inspection-software" className="text-indigo-600 underline">construction inspection software</Link> to capture site evidence and close actions.
           </p>
         </section>
 
@@ -147,6 +148,20 @@ export default async function GlossaryTermPage({ params }: PageProps) {
       </div>
     </main>
   );
+}
+
+function serviceContext(slug: string): string {
+  if (["confined-space", "fall-protection", "osha", "ppe"].includes(slug))
+    return "For safety topics, teams need a record of the hazard, control, responsible person, and follow-up at the work area.";
+  if (["cost-plus", "construction-contract", "change-order", "warranty"].includes(slug))
+    return "For contract and commercial topics, dated field records connect approved direction, observed work, and closeout evidence.";
+  if (["gantt-chart", "lean-construction", "construction-project-manager", "general-contractor"].includes(slug))
+    return "For project delivery topics, shared field updates help coordinators compare planned work with verified site conditions.";
+  if (["bim", "computer-vision", "green-building"].includes(slug))
+    return "For technology and building performance topics, inspections can connect model or sustainability requirements to evidence from the installed work.";
+  if (["work-order", "construction-defect"].includes(slug))
+    return "For issue tracking, a clear observation, owner, due date, and verification record make the next action visible to the team.";
+  return "Construction teams can use consistent field records to connect this topic to the work, responsible trade, and verified outcome.";
 }
 
 // Render the markdown-ish `details` string as HTML. The data uses simple

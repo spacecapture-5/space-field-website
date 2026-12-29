@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Seven construction inspection phases from pre-construction to closeout">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="0.55" stop-color="#0f1c35"/>
+      <stop offset="1" stop-color="#101f3a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#172a44"/>
+      <stop offset="1" stop-color="#111e32"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="1110" cy="70" r="180" fill="#3b82f6" opacity="0.10"/>
+  <circle cx="70" cy="630" r="170" fill="#22d3ee" opacity="0.07"/>
+
+  <rect x="64" y="40" width="242" height="34" rx="17" fill="#16324f"/>
+  <text x="80" y="62" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="#7dd3fc">SPACECAPTURE FIELD GUIDE</text>
+  <text x="64" y="116" font-family="Segoe UI, Arial, sans-serif" font-size="40" font-weight="800" fill="#f1f5f9">Inspection checkpoints by project phase</text>
+  <text x="64" y="148" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#94a3b8">Seven phases from pre-construction through handover</text>
+
+  <!-- Row 1: 4 cards -->
+  <g>
+    <rect x="59" y="184" width="256" height="164" rx="16" fill="url(#card)" stroke="#2b4567"/>
+    <circle cx="92" cy="218" r="19" fill="url(#accent)"/>
+    <text x="92" y="224" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#081226">1</text>
+    <text x="122" y="224" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#f1f5f9">Pre-construction</text>
+    <text x="80" y="266" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">Site prep, permits, layout,</text>
+    <text x="80" y="286" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">utilities, and survey</text>
+    <text x="80" y="306" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">control points.</text>
+  </g>
+  <g>
+    <rect x="333" y="184" width="256" height="164" rx="16" fill="url(#card)" stroke="#2b4567"/>
+    <circle cx="366" cy="218" r="19" fill="url(#accent)"/>
+    <text x="366" y="224" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#081226">2</text>
+    <text x="396" y="224" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#f1f5f9">Foundations</text>
+    <text x="354" y="266" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">Excavation, footings, rebar,</text>
+    <text x="354" y="286" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">formwork, waterproofing,</text>
+    <text x="354" y="306" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">and concrete testing.</text>
+  </g>
+  <g>
+    <rect x="607" y="184" width="256" height="164" rx="16" fill="url(#card)" stroke="#2b4567"/>
+    <circle cx="640" cy="218" r="19" fill="url(#accent)"/>
+    <text x="640" y="224" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#081226">3</text>
+    <text x="670" y="224" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#f1f5f9">Structural framing</text>
+    <text x="628" y="266" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">Columns, beams, connections,</text>
+    <text x="628" y="286" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">bracing, and temporary</text>
+    <text x="628" y="306" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">works.</text>
+  </g>
+  <g>
+    <rect x="881" y="184" width="260" height="164" rx="16" fill="url(#card)" stroke="#2b4567"/>
+    <circle cx="914" cy="218" r="19" fill="url(#accent)"/>
+    <text x="914" y="224" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#081226">4</text>
+    <text x="944" y="224" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#f1f5f9">MEP rough-in</text>
+    <text x="902" y="266" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">Mechanical, electrical,</text>
+    <text x="902" y="286" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">plumbing, and low-voltage</text>
+    <text x="902" y="306" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">routing before cover-up.</text>
+  </g>
+
+  <!-- Row 2: 3 cards -->
+  <g>
+    <rect x="59" y="366" width="336" height="164" rx="16" fill="url(#card)" stroke="#2b4567"/>
+    <circle cx="92" cy="400" r="19" fill="url(#accent)"/>
+    <text x="92" y="406" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#081226">5</text>
+    <text x="122" y="406" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#f1f5f9">Building envelope</text>
+    <text x="80" y="448" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">Roofing, windows, exterior cladding,</text>
+    <text x="80" y="468" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">weather barrier, and flashing</text>
+    <text x="80" y="488" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">continuity.</text>
+  </g>
+  <g>
+    <rect x="413" y="366" width="336" height="164" rx="16" fill="url(#card)" stroke="#2b4567"/>
+    <circle cx="446" cy="400" r="19" fill="url(#accent)"/>
+    <text x="446" y="406" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#081226">6</text>
+    <text x="476" y="406" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#f1f5f9">Interior finishes</text>
+    <text x="434" y="448" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">Drywall, flooring, paint, fixtures,</text>
+    <text x="434" y="468" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">trim, and finish trades</text>
+    <text x="434" y="488" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">coordination.</text>
+  </g>
+  <g>
+    <rect x="767" y="366" width="374" height="164" rx="16" fill="url(#card)" stroke="#22d3ee"/>
+    <circle cx="800" cy="400" r="19" fill="url(#accent)"/>
+    <text x="800" y="406" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#081226">7</text>
+    <text x="830" y="406" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#f1f5f9">Closeout &amp; handover</text>
+    <text x="788" y="448" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">Punch list, testing, commissioning,</text>
+    <text x="788" y="468" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">as-builts, warranties, and</text>
+    <text x="788" y="488" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">final inspection records.</text>
+  </g>
+
+  <!-- footer -->
+  <rect x="59" y="560" width="1082" height="64" rx="16" fill="#0f2138" stroke="#1f3a5c"/>
+  <rect x="59" y="560" width="8" height="64" rx="4" fill="url(#accent)"/>
+  <text x="90" y="598" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#7dd3fc">Failed an inspection? Log the evidence, assign an owner, set a due date, and re-inspect before closing.</text>
+</svg>

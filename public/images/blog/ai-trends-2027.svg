@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Seven AI construction trends for 2027: continuous AI quality checks, offline and edge AI, BIM-to-reality comparison, grounded reporting, privacy-preserving safety, 360 and drone data, connected field data">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="0.55" stop-color="#111a36"/>
+      <stop offset="1" stop-color="#161c40"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a2748"/>
+      <stop offset="1" stop-color="#121c34"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="1100" cy="80" r="190" fill="#6366f1" opacity="0.12"/>
+  <circle cx="70" cy="630" r="170" fill="#22d3ee" opacity="0.08"/>
+
+  <rect x="64" y="40" width="242" height="34" rx="17" fill="#242b66"/>
+  <text x="80" y="62" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="#a5b4fc">SPACECAPTURE FIELD GUIDE</text>
+  <text x="64" y="116" font-family="Segoe UI, Arial, sans-serif" font-size="40" font-weight="800" fill="#f1f5f9">7 AI construction trends for 2027</text>
+  <text x="64" y="148" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#94a3b8">Where practical AI is heading on real job sites</text>
+
+  <!-- Row 1: 4 cards -->
+  <g>
+    <rect x="59" y="180" width="256" height="180" rx="16" fill="url(#card)" stroke="#33406b"/>
+    <circle cx="92" cy="214" r="19" fill="url(#accent)"/>
+    <text x="92" y="220" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#081226">1</text>
+    <text x="80" y="262" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#f1f5f9">Continuous AI QA</text>
+    <text x="80" y="288" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">From periodic punch walks</text>
+    <text x="80" y="308" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">to routine visual quality</text>
+    <text x="80" y="328" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">checks on every capture.</text>
+  </g>
+  <g>
+    <rect x="333" y="180" width="256" height="180" rx="16" fill="url(#card)" stroke="#33406b"/>
+    <circle cx="366" cy="214" r="19" fill="url(#accent)"/>
+    <text x="366" y="220" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#081226">2</text>
+    <text x="354" y="262" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#f1f5f9">Offline &amp; edge AI</text>
+    <text x="354" y="288" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">Capture and analyze work</text>
+    <text x="354" y="308" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">in basements, tunnels,</text>
+    <text x="354" y="328" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">and low-signal areas.</text>
+  </g>
+  <g>
+    <rect x="607" y="180" width="256" height="180" rx="16" fill="url(#card)" stroke="#33406b"/>
+    <circle cx="640" cy="214" r="19" fill="url(#accent)"/>
+    <text x="640" y="220" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#081226">3</text>
+    <text x="628" y="262" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#f1f5f9">BIM-to-reality checks</text>
+    <text x="628" y="288" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">Compare planned versus</text>
+    <text x="628" y="308" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">installed conditions as a</text>
+    <text x="628" y="328" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">routine quality check.</text>
+  </g>
+  <g>
+    <rect x="881" y="180" width="260" height="180" rx="16" fill="url(#card)" stroke="#33406b"/>
+    <circle cx="914" cy="214" r="19" fill="url(#accent)"/>
+    <text x="914" y="220" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#081226">4</text>
+    <text x="902" y="262" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#f1f5f9">Grounded reporting</text>
+    <text x="902" y="288" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">AI summaries linked back</text>
+    <text x="902" y="308" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">to source photos, tasks,</text>
+    <text x="902" y="328" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">and inspection records.</text>
+  </g>
+
+  <!-- Row 2: 3 cards -->
+  <g>
+    <rect x="59" y="384" width="336" height="166" rx="16" fill="url(#card)" stroke="#33406b"/>
+    <circle cx="92" cy="418" r="19" fill="url(#accent)"/>
+    <text x="92" y="424" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#081226">5</text>
+    <text x="80" y="466" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#f1f5f9">Privacy-preserving safety</text>
+    <text x="80" y="492" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">Monitoring designed with clear</text>
+    <text x="80" y="512" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">purpose, access rules, and</text>
+    <text x="80" y="532" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">worker consultation.</text>
+  </g>
+  <g>
+    <rect x="413" y="384" width="336" height="166" rx="16" fill="url(#card)" stroke="#33406b"/>
+    <circle cx="446" cy="418" r="19" fill="url(#accent)"/>
+    <text x="446" y="424" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#081226">6</text>
+    <text x="434" y="466" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#f1f5f9">360 and drone data</text>
+    <text x="434" y="492" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">Reality capture becomes</text>
+    <text x="434" y="512" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">standard infrastructure for</text>
+    <text x="434" y="532" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">progress and closeout.</text>
+  </g>
+  <g>
+    <rect x="767" y="384" width="374" height="166" rx="16" fill="url(#card)" stroke="#22d3ee"/>
+    <circle cx="800" cy="418" r="19" fill="url(#accent)"/>
+    <text x="800" y="424" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#081226">7</text>
+    <text x="788" y="466" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#f1f5f9">Connected field data</text>
+    <text x="788" y="492" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">One project record across inspections,</text>
+    <text x="788" y="512" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">photos, tasks, reports, and</text>
+    <text x="788" y="532" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">closeout.</text>
+  </g>
+
+  <!-- footer -->
+  <rect x="59" y="580" width="1082" height="56" rx="14" fill="#0f2138" stroke="#1f3a5c"/>
+  <rect x="59" y="580" width="8" height="56" rx="4" fill="url(#accent)"/>
+  <text x="90" y="614" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#7dd3fc">Start with one workflow, measure the result, and keep a human review in the loop.</text>
+</svg>

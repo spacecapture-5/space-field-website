@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Quality control plan loop: plan inspection points, inspect the work, record evidence, correct nonconformance, verify and close">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="0.55" stop-color="#0f1c33"/>
+      <stop offset="1" stop-color="#0f2038"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0ea5e9"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#152a40"/>
+      <stop offset="1" stop-color="#0f1d30"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="1100" cy="90" r="180" fill="#0ea5e9" opacity="0.10"/>
+  <circle cx="80" cy="640" r="170" fill="#22d3ee" opacity="0.07"/>
+
+  <rect x="64" y="46" width="242" height="34" rx="17" fill="#12354c"/>
+  <text x="80" y="68" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="#7dd3fc">SPACECAPTURE FIELD GUIDE</text>
+  <text x="64" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="42" font-weight="800" fill="#f1f5f9">Quality control plan loop</text>
+  <text x="64" y="168" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#94a3b8">Who checks, when, against what standard, and how issues close</text>
+
+  <!-- flow nodes -->
+  <g>
+    <rect x="59" y="228" width="196" height="206" rx="18" fill="url(#card)" stroke="#25476a"/>
+    <circle cx="96" cy="266" r="22" fill="url(#accent)"/>
+    <text x="96" y="273" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" fill="#07192a">1</text>
+    <text x="129" y="273" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#f1f5f9">Plan</text>
+    <text x="82" y="316" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">Define inspection points,</text>
+    <text x="82" y="336" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">acceptance criteria,</text>
+    <text x="82" y="356" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">and the responsible</text>
+    <text x="82" y="376" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">inspector.</text>
+  </g>
+  <g>
+    <rect x="280" y="228" width="196" height="206" rx="18" fill="url(#card)" stroke="#25476a"/>
+    <circle cx="317" cy="266" r="22" fill="url(#accent)"/>
+    <text x="317" y="273" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" fill="#07192a">2</text>
+    <text x="350" y="273" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#f1f5f9">Inspect</text>
+    <text x="303" y="316" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">Check the work at the</text>
+    <text x="303" y="336" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">scheduled hold point</text>
+    <text x="303" y="356" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">against the approved</text>
+    <text x="303" y="376" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">documents.</text>
+  </g>
+  <g>
+    <rect x="501" y="228" width="196" height="206" rx="18" fill="url(#card)" stroke="#25476a"/>
+    <circle cx="538" cy="266" r="22" fill="url(#accent)"/>
+    <text x="538" y="273" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" fill="#07192a">3</text>
+    <text x="571" y="273" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#f1f5f9">Record</text>
+    <text x="524" y="316" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">Attach photos,</text>
+    <text x="524" y="336" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">measurements, and</text>
+    <text x="524" y="356" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">checklist results to</text>
+    <text x="524" y="376" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">the location.</text>
+  </g>
+  <g>
+    <rect x="722" y="228" width="196" height="206" rx="18" fill="url(#card)" stroke="#25476a"/>
+    <circle cx="759" cy="266" r="22" fill="url(#accent)"/>
+    <text x="759" y="273" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" fill="#07192a">4</text>
+    <text x="792" y="273" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#f1f5f9">Correct</text>
+    <text x="745" y="316" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">Issue a nonconformance</text>
+    <text x="745" y="336" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">with an owner, due</text>
+    <text x="745" y="356" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">date, and required</text>
+    <text x="745" y="376" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">fix.</text>
+  </g>
+  <g>
+    <rect x="943" y="228" width="198" height="206" rx="18" fill="url(#card)" stroke="#22d3ee"/>
+    <circle cx="980" cy="266" r="22" fill="url(#accent)"/>
+    <text x="980" y="273" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" fill="#07192a">5</text>
+    <text x="1013" y="273" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#f1f5f9">Verify</text>
+    <text x="966" y="316" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">Re-inspect the work</text>
+    <text x="966" y="336" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">and close the item with</text>
+    <text x="966" y="356" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">evidence attached.</text>
+  </g>
+
+  <g fill="#22d3ee">
+    <path d="M261 331 l14 9 -14 9 z"/>
+    <path d="M482 331 l14 9 -14 9 z"/>
+    <path d="M703 331 l14 9 -14 9 z"/>
+    <path d="M924 331 l14 9 -14 9 z"/>
+  </g>
+
+  <!-- loop back arrow -->
+  <path d="M1042 442 L1042 474 Q1042 488 1028 488 L186 488 Q172 488 172 474 L172 448" fill="none" stroke="#22d3ee" stroke-width="3" stroke-dasharray="9 8"/>
+  <path d="M164 456 l8 -14 8 14 z" fill="#22d3ee"/>
+  <rect x="490" y="470" width="246" height="34" rx="17" fill="#0f2138" stroke="#1f3a5c"/>
+  <text x="613" y="492" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#7dd3fc">Verify and close the loop</text>
+
+  <!-- bottom chips -->
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">
+    <rect x="59" y="548" width="258" height="52" rx="12" fill="#12283d" stroke="#21415e"/>
+    <text x="188" y="580" text-anchor="middle" fill="#cfe3f5">WHO CHECKS</text>
+    <rect x="331" y="548" width="258" height="52" rx="12" fill="#12283d" stroke="#21415e"/>
+    <text x="460" y="580" text-anchor="middle" fill="#cfe3f5">WHEN</text>
+    <rect x="603" y="548" width="258" height="52" rx="12" fill="#12283d" stroke="#21415e"/>
+    <text x="732" y="580" text-anchor="middle" fill="#cfe3f5">ACCEPTANCE CRITERIA</text>
+    <rect x="875" y="548" width="266" height="52" rx="12" fill="#12283d" stroke="#21415e"/>
+    <text x="1008" y="580" text-anchor="middle" fill="#cfe3f5">CORRECTIVE ACTION</text>
+  </g>
+</svg>
