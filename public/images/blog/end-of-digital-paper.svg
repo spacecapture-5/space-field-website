@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Passive digital paper vs. active AI: Passive digital paper versus Active AI in field operations">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="0.55" stop-color="#101b34"/>
+      <stop offset="1" stop-color="#141d3c"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#17263f"/>
+      <stop offset="1" stop-color="#111c31"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="1090" cy="70" r="190" fill="#3b82f6" opacity="0.10"/>
+  <circle cx="90" cy="620" r="170" fill="#22d3ee" opacity="0.08"/>
+
+  <rect x="64" y="40" width="242" height="34" rx="17" fill="#1d3557"/>
+  <text x="80" y="62" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="#7dd3fc">SPACECAPTURE FIELD GUIDE</text>
+  <text x="64" y="116" font-family="Segoe UI, Arial, sans-serif" font-size="40" font-weight="800" fill="#f1f5f9">Passive digital paper vs. active AI</text>
+  <text x="64" y="148" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#94a3b8">Why forms alone do not change what happens on a job site</text>
+
+    <rect x="59" y="180" width="526" height="370" rx="18" fill="url(#card)" stroke="#2b3f61"/>
+  <rect x="59" y="180" width="526" height="54" rx="18" fill="#1b263b"/>
+  <text x="85" y="214" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="800" fill="#cbd5e1">Passive digital paper</text>
+    <circle cx="87" cy="257" r="6" fill="#64748b"/>
+    <text x="105" y="262" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#c3d0e2">Clipboards become mobile forms</text>
+    <circle cx="87" cy="315" r="6" fill="#64748b"/>
+    <text x="105" y="320" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#c3d0e2">Data waits to be typed and filed</text>
+    <circle cx="87" cy="373" r="6" fill="#64748b"/>
+    <text x="105" y="378" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#c3d0e2">Issues are found after work is covered</text>
+    <circle cx="87" cy="431" r="6" fill="#64748b"/>
+    <text x="105" y="436" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#c3d0e2">Reports are static PDFs</text>
+    <circle cx="87" cy="489" r="6" fill="#64748b"/>
+    <text x="105" y="494" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#c3d0e2">Records sit apart from the work</text>
+  <rect x="615" y="180" width="526" height="370" rx="18" fill="url(#card)" stroke="#22d3ee"/>
+  <rect x="615" y="180" width="526" height="54" rx="18" fill="#153654"/>
+  <text x="641" y="214" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="800" fill="#7dd3fc">Active AI in field operations</text>
+    <circle cx="643" cy="257" r="6" fill="#22d3ee"/>
+    <text x="661" y="262" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#c3d0e2">Capture itself triggers analysis</text>
+    <circle cx="643" cy="315" r="6" fill="#22d3ee"/>
+    <text x="661" y="320" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#c3d0e2">Candidate issues surface during work</text>
+    <circle cx="643" cy="373" r="6" fill="#22d3ee"/>
+    <text x="661" y="378" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#c3d0e2">Tasks route to the right owner</text>
+    <circle cx="643" cy="431" r="6" fill="#22d3ee"/>
+    <text x="661" y="436" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#c3d0e2">Evidence stays linked to source captures</text>
+    <circle cx="643" cy="489" r="6" fill="#22d3ee"/>
+    <text x="661" y="494" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#c3d0e2">Decisions use a live project record</text>
+
+  <rect x="59" y="580" width="1082" height="56" rx="14" fill="#0f2138" stroke="#1f3a5c"/>
+  <rect x="59" y="580" width="8" height="56" rx="4" fill="url(#accent)"/>
+  <text x="90" y="606" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#7dd3fc">Move from recording the work to acting on it</text>
+  <text x="90" y="626" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#c3d0e2">Digital forms capture information; active AI turns it into timely action</text>
+</svg>

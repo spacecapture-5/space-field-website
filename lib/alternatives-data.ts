@@ -1058,7 +1058,7 @@ export const ALTERNATIVES_DATA: Record<string, AlternativesData> = {
       { label: 'Procore alternative', href: '/alternatives/procore' },
       { label: 'FieldWire alternative', href: '/alternatives/fieldwire' },
       { label: 'GoCanvas alternative', href: '/alternatives/gocanvas' },
-      { label: 'PlanRadar alternative', href: '/alternatives/planradar' },
+      { label: 'SpaceCapture vs PlanRadar', href: '/compare/planradar' },
     ],
   },
 };
