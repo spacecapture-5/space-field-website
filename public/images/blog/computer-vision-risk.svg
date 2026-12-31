@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Proactive safety with computer vision: Monitor high-risk zones, Detect hazards early, Alert the right people, Log near misses, Review &amp; prevent">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="0.55" stop-color="#101b34"/>
+      <stop offset="1" stop-color="#141d3c"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#17263f"/>
+      <stop offset="1" stop-color="#111c31"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="1090" cy="70" r="190" fill="#3b82f6" opacity="0.10"/>
+  <circle cx="90" cy="620" r="170" fill="#22d3ee" opacity="0.08"/>
+
+  <rect x="64" y="40" width="242" height="34" rx="17" fill="#1d3557"/>
+  <text x="80" y="62" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="#7dd3fc">SPACECAPTURE FIELD GUIDE</text>
+  <text x="64" y="116" font-family="Segoe UI, Arial, sans-serif" font-size="40" font-weight="800" fill="#f1f5f9">Proactive safety with computer vision</text>
+  <text x="64" y="148" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#94a3b8">Spot hazards in real time and log near misses before incidents happen</text>
+
+  
+  <line x1="150" y1="345" x2="1050" y2="345" stroke="#334155" stroke-width="4"/>
+  <line x1="150" y1="345" x2="1050" y2="345" stroke="url(#accent)" stroke-width="4" stroke-dasharray="10 9" opacity="0.8"/>
+  <rect x="59" y="225" width="190" height="240" rx="18" fill="url(#card)" stroke="#2b3f61"/>
+  <circle cx="154" cy="225" r="24" fill="url(#accent)"/>
+  <text x="154" y="233" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="800" fill="#081226">1</text>
+    <text x="82" y="292" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#f1f5f9">Monitor</text>
+    <text x="82" y="318" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#f1f5f9">high-risk zones</text>
+    <text x="82" y="356" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">Edges, lifts, access</text>
+    <text x="82" y="376" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">paths, and blind spots.</text>
+  <rect x="282" y="225" width="190" height="240" rx="18" fill="url(#card)" stroke="#2b3f61"/>
+  <circle cx="377" cy="225" r="24" fill="url(#accent)"/>
+  <text x="377" y="233" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="800" fill="#081226">2</text>
+    <text x="305" y="292" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#f1f5f9">Detect hazards</text>
+    <text x="305" y="318" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#f1f5f9">early</text>
+    <text x="305" y="356" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">PPE gaps, blocked access,</text>
+    <text x="305" y="376" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">and material sprawl.</text>
+  <rect x="505" y="225" width="190" height="240" rx="18" fill="url(#card)" stroke="#2b3f61"/>
+  <circle cx="600" cy="225" r="24" fill="url(#accent)"/>
+  <text x="600" y="233" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="800" fill="#081226">3</text>
+    <text x="528" y="292" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#f1f5f9">Alert the right</text>
+    <text x="528" y="318" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#f1f5f9">people</text>
+    <text x="528" y="356" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">Supervisors and</text>
+    <text x="528" y="376" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">subcontract leads</text>
+    <text x="528" y="396" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">immediately.</text>
+  <rect x="728" y="225" width="190" height="240" rx="18" fill="url(#card)" stroke="#2b3f61"/>
+  <circle cx="823" cy="225" r="24" fill="url(#accent)"/>
+  <text x="823" y="233" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="800" fill="#081226">4</text>
+    <text x="751" y="292" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#f1f5f9">Log near misses</text>
+    <text x="751" y="356" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">Trends by location,</text>
+    <text x="751" y="376" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">trade, and time of day.</text>
+  <rect x="951" y="225" width="190" height="240" rx="18" fill="url(#card)" stroke="#22d3ee"/>
+  <circle cx="1046" cy="225" r="24" fill="url(#accent)"/>
+  <text x="1046" y="233" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="800" fill="#081226">5</text>
+    <text x="974" y="292" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#f1f5f9">Review &amp; prevent</text>
+    <text x="974" y="356" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">Toolbox talks, controls,</text>
+    <text x="974" y="376" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">and tracked follow-up.</text>
+<g fill="#22d3ee">
+    <path d="M255 336 l14 9 -14 9 z"/>
+    <path d="M478 336 l14 9 -14 9 z"/>
+    <path d="M701 336 l14 9 -14 9 z"/>
+    <path d="M924 336 l14 9 -14 9 z"/>
+  </g>
+
+  <rect x="59" y="580" width="1082" height="56" rx="14" fill="#0f2138" stroke="#1f3a5c"/>
+  <rect x="59" y="580" width="8" height="56" rx="4" fill="url(#accent)"/>
+  <text x="90" y="606" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#7dd3fc">Privacy-aware monitoring starts with clear purpose and access rules</text>
+  <text x="90" y="626" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#c3d0e2">Define what is monitored, who can see it, and how long records are kept</text>
+</svg>

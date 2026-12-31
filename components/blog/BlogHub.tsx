@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowRight, BookOpen, CalendarDays, Search } from 'lucide-react';
 import type { BlogArticle } from '@/lib/blog-data';
 
@@ -43,11 +44,13 @@ export default function BlogHub({ articles }: { articles: BlogArticle[] }) {
               href={`/blog/${featured.slug}`}
               className="group mt-10 grid overflow-hidden rounded-3xl border border-slate-200 bg-slate-950 text-white shadow-xl shadow-slate-900/10 transition hover:-translate-y-1 hover:shadow-2xl md:grid-cols-[1.05fr_0.95fr]"
             >
-              <div className="flex min-h-64 flex-col justify-between bg-[radial-gradient(circle_at_80%_15%,rgba(59,130,246,0.65),transparent_35%),linear-gradient(135deg,#0f172a,#172554_55%,#312e81)] p-8 sm:p-10">
-                <div className="flex items-center gap-2 text-sm font-semibold text-blue-200">
+              <div className="relative flex min-h-64 flex-col justify-between overflow-hidden p-8 sm:p-10">
+                <Image src={featured.image} alt={featured.title} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover transition-transform duration-500 group-hover:scale-105" priority />
+                <div className="absolute inset-0 bg-gradient-to-br from-slate-950/80 via-blue-950/45 to-indigo-900/60" />
+                <div className="relative z-10 flex items-center gap-2 text-sm font-semibold text-blue-200">
                   <span className="h-2 w-2 rounded-full bg-cyan-300" /> Featured story
                 </div>
-                <div className="mt-14">
+                <div className="relative z-10 mt-14">
                   <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-200">{featured.category}</p>
                   <h2 className="mt-3 text-3xl font-extrabold leading-tight sm:text-4xl">{featured.title}</h2>
                 </div>
@@ -103,6 +106,9 @@ export default function BlogHub({ articles }: { articles: BlogArticle[] }) {
                 href={`/blog/${article.slug}`}
                 className="group flex min-h-72 flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-blue-300 hover:shadow-lg"
               >
+                <div className="relative -mx-6 -mt-6 mb-5 aspect-[16/9] overflow-hidden rounded-t-2xl bg-slate-100">
+                  <Image src={article.image} alt={article.title} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                </div>
                 <div className="flex items-center justify-between gap-3">
                   <span className="rounded-full bg-blue-50 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-blue-700">{article.category}</span>
                   <span className="inline-flex items-center gap-1 text-xs text-slate-400"><CalendarDays className="h-3.5 w-3.5" />{article.date}</span>

@@ -240,6 +240,12 @@ export default function Page() {
           </a>{' '}
           covers portfolio-wide property turnovers.
         </p>
+        <p className="mt-4">
+          For regional permit and inspection planning, browse our local guides for{' '}
+          <a href="/locations/field-inspection-software-florida" className="text-indigo-600 underline">Florida</a>,{' '}
+          <a href="/locations/field-inspection-software-new-york" className="text-indigo-600 underline">New York</a>, and{' '}
+          <a href="/locations/field-inspection-software-massachusetts" className="text-indigo-600 underline">Massachusetts</a>. Confirm current requirements with the local authority.
+        </p>
       </div>
 
       <FaqSection items={faqs} />

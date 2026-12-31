@@ -10,7 +10,6 @@ export interface LocationData {
   metaTitle: string;
   metaDescription: string;
   metaKeywords: string[];
-  image: string;
   latitude?: number;
   longitude?: number;
   features: { title: string; description: string }[];
@@ -19,6 +18,9 @@ export interface LocationData {
   compliance?: { name: string; description: string }[];
   /** Industry callouts unique to this region */
   industryCallouts?: { name: string; description: string }[];
+  /** Location-specific inspection planning and evidence guidance. */
+  regionalGuidance?: { title: string; content: string }[];
+  faqs?: { question: string; answer: string }[];
 }
 
 // ---------------------------------------------------------------------------
@@ -54,9 +56,7 @@ export const LOCATION_DATA: Record<string, LocationData> = {
       "construction inspection software los angeles",
       "construction inspection software san francisco",
       "construction inspection software san diego",
-    ],
-    image: "/images/locations/california.jpg",
-    features: [
+    ],    features: [
       {
         title: "Cal/OSHA-Aligned Checklists",
         description:
@@ -142,9 +142,7 @@ export const LOCATION_DATA: Record<string, LocationData> = {
       "construction software houston",
       "construction software dallas",
       "construction software austin",
-    ],
-    image: "/images/locations/texas.jpg",
-    features: [
+    ],    features: [
       {
         title: "Heat Illness Prevention",
         description:
@@ -222,9 +220,7 @@ export const LOCATION_DATA: Record<string, LocationData> = {
       "new york construction software",
       "construction inspection software new york",
       "construction inspection software nyc",
-    ],
-    image: "/images/locations/new-york.jpg",
-    features: [
+    ],    features: [
       {
         title: "FISP / Local Law 11 Facade Inspections",
         description:
@@ -283,9 +279,7 @@ export const LOCATION_DATA: Record<string, LocationData> = {
       "miami construction software",
       "orlando construction software",
       "tampa construction software",
-    ],
-    image: "/images/locations/florida.jpg",
-    features: [
+    ],    features: [
       {
         title: "Florida Building Code (FBC) Templates",
         description:
@@ -355,9 +349,7 @@ export const LOCATION_DATA: Record<string, LocationData> = {
       "iepa inspection app",
       "illinois construction software",
       "construction inspection software chicago",
-    ],
-    image: "/images/locations/illinois.jpg",
-    features: [
+    ],    features: [
       {
         title: "Chicago Building Code",
         description:
@@ -407,9 +399,7 @@ export const LOCATION_DATA: Record<string, LocationData> = {
       "pa ucc inspection software",
       "pa dep inspection app",
       "pennsylvania construction software",
-    ],
-    image: "/images/locations/pennsylvania.jpg",
-    features: [
+    ],    features: [
       {
         title: "Pennsylvania UCC Compliance",
         description:
@@ -460,9 +450,7 @@ export const LOCATION_DATA: Record<string, LocationData> = {
       "columbus construction software",
       "cleveland construction software",
       "cincinnati construction software",
-    ],
-    image: "/images/locations/ohio.jpg",
-    features: [
+    ],    features: [
       {
         title: "Ohio Building Code (OBC)",
         description:
@@ -512,9 +500,7 @@ export const LOCATION_DATA: Record<string, LocationData> = {
       "atlanta construction software",
       "ga epd inspection app",
       "georgia osha inspection",
-    ],
-    image: "/images/locations/georgia.jpg",
-    features: [
+    ],    features: [
       {
         title: "Georgia State Minimum Codes",
         description:
@@ -563,9 +549,7 @@ export const LOCATION_DATA: Record<string, LocationData> = {
       "nc construction software",
       "charlotte construction software",
       "ncdeq inspection app",
-    ],
-    image: "/images/locations/north-carolina.jpg",
-    features: [
+    ],    features: [
       {
         title: "NC Building Code Compliance",
         description:
@@ -614,9 +598,7 @@ export const LOCATION_DATA: Record<string, LocationData> = {
       "michigan construction software",
       "detroit construction software",
       "michigan egle inspection app",
-    ],
-    image: "/images/locations/michigan.jpg",
-    features: [
+    ],    features: [
       {
         title: "Michigan Building Code",
         description:
@@ -664,9 +646,7 @@ export const LOCATION_DATA: Record<string, LocationData> = {
       "nj ucc inspection app",
       "njdep inspection software",
       "nj construction software",
-    ],
-    image: "/images/locations/new-jersey.jpg",
-    features: [
+    ],    features: [
       {
         title: "NJ UCC Compliance",
         description:
@@ -716,9 +696,7 @@ export const LOCATION_DATA: Record<string, LocationData> = {
       "vosh inspection app",
       "virginia construction software",
       "data center construction virginia",
-    ],
-    image: "/images/locations/virginia.jpg",
-    features: [
+    ],    features: [
       {
         title: "VUSBC Compliance",
         description:
@@ -766,9 +744,7 @@ export const LOCATION_DATA: Record<string, LocationData> = {
       "washington state building code inspection",
       "seattle construction software",
       "washington li inspection app",
-    ],
-    image: "/images/locations/washington.jpg",
-    features: [
+    ],    features: [
       {
         title: "WSBC Compliance",
         description:
@@ -817,9 +793,7 @@ export const LOCATION_DATA: Record<string, LocationData> = {
       "adeq inspection software",
       "phoenix construction software",
       "tucson construction software",
-    ],
-    image: "/images/locations/arizona.jpg",
-    features: [
+    ],    features: [
       {
         title: "ICA Compliance",
         description:
@@ -867,9 +841,7 @@ export const LOCATION_DATA: Record<string, LocationData> = {
       "massachusetts building code inspection",
       "boston construction software",
       "boston building inspection app",
-    ],
-    image: "/images/locations/massachusetts.jpg",
-    features: [
+    ],    features: [
       {
         title: "Mass Building Code (780 CMR)",
         description:
@@ -917,9 +889,7 @@ export const LOCATION_DATA: Record<string, LocationData> = {
       "tennessee construction software",
       "nashville construction software",
       "memphis construction software",
-    ],
-    image: "/images/locations/tennessee.jpg",
-    features: [
+    ],    features: [
       {
         title: "State Fire Marshal Compliance",
         description:
@@ -967,9 +937,7 @@ export const LOCATION_DATA: Record<string, LocationData> = {
       "indiana construction software",
       "indianapolis construction software",
       "iosha inspection app",
-    ],
-    image: "/images/locations/indiana.jpg",
-    features: [
+    ],    features: [
       {
         title: "IOSHA Compliance",
         description:
@@ -1017,9 +985,7 @@ export const LOCATION_DATA: Record<string, LocationData> = {
       "missouri construction software",
       "st louis construction software",
       "kansas city construction software",
-    ],
-    image: "/images/locations/missouri.jpg",
-    features: [
+    ],    features: [
       {
         title: "Missouri Building Code",
         description:
@@ -1067,9 +1033,7 @@ export const LOCATION_DATA: Record<string, LocationData> = {
       "maryland construction software",
       "baltimore construction software",
       "mosh inspection app",
-    ],
-    image: "/images/locations/maryland.jpg",
-    features: [
+    ],    features: [
       {
         title: "Maryland Building Code",
         description:
@@ -1118,9 +1082,7 @@ export const LOCATION_DATA: Record<string, LocationData> = {
       "colorado construction software",
       "denver construction software",
       "cdphe inspection app",
-    ],
-    image: "/images/locations/colorado.jpg",
-    features: [
+    ],    features: [
       {
         title: "Colorado Building Code",
         description:
@@ -1169,9 +1131,7 @@ export const LOCATION_DATA: Record<string, LocationData> = {
       "field inspection dubai",
       "construction software uae",
       "trakhees inspection software",
-    ],
-    image: "/images/locations/dubai.jpg",
-    features: [
+    ],    features: [
       {
         title: "Dubai Municipality (DM) Compliance",
         description:
@@ -1223,9 +1183,7 @@ export const LOCATION_DATA: Record<string, LocationData> = {
       "singapore construction app",
       "conquas inspection software",
       "field inspection app singapore",
-    ],
-    image: "/images/locations/singapore.jpg",
-    features: [
+    ],    features: [
       {
         title: "BCA Compliance Ready",
         description:
@@ -1277,9 +1235,7 @@ export const LOCATION_DATA: Record<string, LocationData> = {
       "building regulations inspection app",
       "cdm 2015 software",
       "breeam inspection software",
-    ],
-    image: "/images/locations/london.jpg",
-    features: [
+    ],    features: [
       {
         title: "Building Regulations Compliance",
         description:
@@ -1332,9 +1288,7 @@ export const LOCATION_DATA: Record<string, LocationData> = {
       "obc inspection app",
       "toronto construction software",
       "ontario construction software",
-    ],
-    image: "/images/locations/toronto.jpg",
-    features: [
+    ],    features: [
       {
         title: "Ontario Building Code (OBC)",
         description:
@@ -1380,9 +1334,7 @@ export const LOCATION_DATA: Record<string, LocationData> = {
       "australian construction software",
       "ncc inspection app",
       "safework nsw software",
-    ],
-    image: "/images/locations/sydney.jpg",
-    features: [
+    ],    features: [
       {
         title: "National Construction Code (NCC)",
         description:
@@ -1429,9 +1381,7 @@ export const LOCATION_DATA: Record<string, LocationData> = {
       "mumbai construction software",
       "nbc inspection app",
       "mcgm inspection software",
-    ],
-    image: "/images/locations/mumbai.jpg",
-    features: [
+    ],    features: [
       {
         title: "National Building Code (NBC) of India",
         description:
@@ -1477,9 +1427,7 @@ export const LOCATION_DATA: Record<string, LocationData> = {
       "abu dhabi construction app",
       "dmt inspection software",
       "adnoc inspection app",
-    ],
-    image: "/images/locations/abu-dhabi.jpg",
-    features: [
+    ],    features: [
       {
         title: "DMT (Department of Municipalities & Transport) Compliance",
         description:
@@ -1525,9 +1473,7 @@ export const LOCATION_DATA: Record<string, LocationData> = {
       "saudi construction software",
       "riyadh construction app",
       "neom inspection software",
-    ],
-    image: "/images/locations/riyadh.jpg",
-    features: [
+    ],    features: [
       {
         title: "Saudi Building Code Compliance",
         description:
@@ -1573,9 +1519,7 @@ export const LOCATION_DATA: Record<string, LocationData> = {
       "qatar construction software",
       "qcs inspection app",
       "ashghal inspection software",
-    ],
-    image: "/images/locations/doha.jpg",
-    features: [
+    ],    features: [
       {
         title: "Qatar Construction Specifications (QCS)",
         description:
@@ -1621,9 +1565,7 @@ export const LOCATION_DATA: Record<string, LocationData> = {
       "hong kong construction software",
       "beam plus software",
       "cic inspection app",
-    ],
-    image: "/images/locations/hong-kong.jpg",
-    features: [
+    ],    features: [
       {
         title: "Buildings Department Compliance",
         description:
@@ -1652,3 +1594,114 @@ export const LOCATION_DATA: Record<string, LocationData> = {
     ],
   },
 };
+
+const REGIONAL_GUIDANCE: Record<string, LocationData["regionalGuidance"]> = {
+  "field-inspection-software-illinois": [
+    { title: "Permits and inspection stages across Illinois", content: "Illinois projects need a jurisdiction-aware inspection plan. The state has a statewide building-code framework, while local governments administer permits and inspections and may have local processes or amendments; Chicago also has its own code environment. Before mobilization, record the municipality or county, permit number, approved drawing set, applicable code edition, inspection request method, and any separate fire, plumbing, electrical, stormwater, or environmental approvals. Typical field checkpoints include footing and foundation, reinforcing and embeds before concrete, structural framing, firestopping, MEP rough-in, accessibility details, energy features, and final occupancy or closeout inspections. Do not treat a statewide reference as a substitute for the authority having jurisdiction’s project-specific instructions." },
+    { title: "Weather, dense city work, and field evidence", content: "Chicago-area high-rise and adaptive-reuse work brings tight loading windows, shared sidewalks, occupied neighboring buildings, and many trade handoffs. Downstate sites may instead involve long utility runs, agricultural drainage, soft or saturated soils, and broad weather exposure. Winter freeze-thaw, snow, wind, and spring storms can affect excavation stability, concrete placement, temporary protection, roofing, and site access. A useful inspection record identifies the building, floor or grid, permit or checklist item, weather, crew, and whether the work was visible before concealment. For exterior masonry or façade work, pair close-ups with an elevation reference so a repair can be located later." },
+    { title: "Example: Chicago renovation handoff", content: "During a tenant build-out in a multi-story Chicago building, the superintendent records the approved plan revision and permit inspection sequence before ceiling close-in. The inspector photographs rated-wall penetrations by floor and suite, logs the firestop system and observed gaps, and assigns correction to the responsible trade. After repair, a second record links the same location to the reinspection and release. This gives the general contractor and building representative evidence for the next handoff without claiming that a photo alone establishes code compliance. Confirm current requirements, inspection scheduling, and acceptance criteria with the local building and fire authorities." },
+  ],
+  "field-inspection-software-michigan": [
+    { title: "Code administration and permit coordination", content: "Michigan’s Bureau of Construction Codes administers the statewide construction-code program, with enforcement responsibilities distributed across state, county, and local agencies by discipline and project. The project team should identify the enforcing agency for building, electrical, mechanical, and plumbing work rather than assuming one office handles every inspection. Capture the permit identifiers, approved plans, responsible inspector, required notification lead time, and any special inspection or testing obligations in the job record. Common checkpoints include excavation and footing, foundation, structural framing, rough mechanical and electrical systems, insulation, fire protection, accessibility, and final. School, elevator, manufactured housing, and other regulated work may involve additional authorities or procedures." },
+    { title: "Great Lakes conditions and industrial facilities", content: "Michigan’s cold winters, snow loads, freeze-thaw cycles, spring thaw, and wet soils can affect foundations, concrete curing, roof assemblies, exterior sealants, and construction access. Near the Great Lakes, wind-driven rain and corrosion exposure deserve attention at envelope transitions and metal components. Automotive, advanced manufacturing, logistics, and utility projects add equipment foundations, process piping, overhead services, and commissioning interfaces. Record the exact line, bay, equipment tag, elevation, and drawing revision so a finding can be traced through a complex plant. Separate a visual observation from a tested result and attach the relevant test report when acceptance depends on measurements." },
+    { title: "Example: winter slab pour", content: "Before a warehouse slab pour, a field lead documents subgrade condition, vapor retarder seams, reinforcement, embedded services, and the planned concrete protection measures. A weather note captures the forecast and actual temperature conditions, while location-coded photos show the pour area before placement. If the inspector identifies a displaced sleeve, the crew records the correction and confirms it before concrete covers the work. The record supports coordination but does not replace required testing or a formal inspection release. Verify current code editions, permit steps, and inspection requirements with the responsible Michigan agency and local authority." },
+    { title: "Trade handoffs and commissioning records", content: "For manufacturing additions and plant upgrades, build separate inspection sequences for the shell and for process systems. Capture equipment tags, utility connections, guarding, fire protection interfaces, and commissioning prerequisites against approved submittals. When a line must remain operational, record access windows and the boundary between active operations and construction. Keep test certificates and startup records linked to the field observation so the owner can trace what was installed, tested, corrected, and accepted." },
+  ],
+  "field-inspection-software-florida": [
+    { title: "Permit and inspection planning", content: "Florida construction commonly follows the Florida Building Code through local building departments, with local authorities retaining important permitting and site-development responsibilities. At project kickoff, capture the adopted code edition and supplements, permit conditions, approved product approvals where relevant, inspection request cutoffs, and separate fire, floodplain, environmental, utility, or right-of-way reviews. Typical checkpoints include foundation and reinforcing, tie beams and roof connections, structural frame, dry-in, opening protection, electrical and plumbing rough-ins, fire systems, insulation, and final. Existing-building and milestone inspection duties can apply to particular buildings; use the actual building status and authority guidance rather than assuming every property has the same program." },
+    { title: "Storm, heat, flood, and coastal exposure", content: "Florida sites face intense rain, high humidity, heat, tropical storms, hurricane winds, coastal salt, and flooding or high groundwater in many areas. These conditions make temporary drainage, erosion control, roof-to-wall connections, openings, corrosion protection, moisture management, and post-storm condition records especially important. Inspectors should record the elevation or grid, exposure, date, weather, product identification, and whether the assembly was visible at the time of review. For wind-borne debris protection, document the installed opening protection and approved product references at the point where they can still be checked. Avoid treating a weather event checklist as a substitute for engineering assessment after damage." },
+    { title: "Example: post-storm envelope review", content: "After a severe storm, a facilities team photographs a roof edge, records interior moisture locations, and maps observations to building elevations. A qualified reviewer separates visible damage from suspected concealed impacts and assigns follow-up such as moisture testing or structural review. At a new build, the same location system can track roof deck fastening and opening protection before finishes conceal them. The evidence keeps repairs and inspections connected without deciding the cause or safety of a condition from photographs alone. Verify current code, permit, product-approval, milestone, and inspection requirements with the local building department and relevant authority." },
+  ],
+  "field-inspection-software-washington": [
+    { title: "State code and local permit authority", content: "Washington uses a statewide building-code framework, while cities and counties administer many permit reviews and field inspections and may apply locally adopted provisions. Confirm the project jurisdiction, adopted code edition, permit conditions, inspection portal or call-in process, and required reviewer before work begins. Typical checks include footing and foundation, structural framing and connections, weather-resistive barriers, roof assemblies, energy features, fire separations, MEP rough-in, and final. Projects near shorelines, wetlands, critical areas, or public rights-of-way can need additional reviews beyond a building permit. Keep the approved plans and field revisions aligned; a general state reference does not identify every local condition." },
+    { title: "Rain, seismic zones, slopes, and wildfire edges", content: "Western Washington’s persistent rain makes drainage, flashing, window interfaces, below-grade waterproofing, and temporary weather protection frequent inspection concerns. Seismic detailing and anchorage need careful coordination where specified, especially at equipment, nonstructural components, and retrofit interfaces. Sloped sites can introduce retaining-wall, soil movement, erosion, and access issues; eastern areas may bring snow, freeze, heat, or wildfire-interface conditions. Record site drainage paths and slope locations as well as the building element under review. For a concealed assembly, capture a wide photo showing the location plus a detail photo before cover-up, and note the drawing detail and inspection disposition." },
+    { title: "Example: hillside foundation and drainage", content: "On a sloped residential site, an inspector records the footing location, excavation condition, reinforcement, and drainage outlet before placement. A rain event later exposes a blocked temporary outlet, so the team logs the location, protects the excavation, and records the corrected flow path before resuming. The same record links the relevant permit inspection and responsible trade. It does not substitute for geotechnical or structural judgment. Verify current code editions, critical-area rules, permit conditions, and inspection requirements with the local authority having jurisdiction and qualified project professionals." },
+    { title: "Inspection types to schedule early", content: "Coordinate foundation and reinforcing checks, shear-wall and hold-down observations, envelope mockups, energy-code details, and firestop inspections with the design and permitting team. Where a project includes shoreline, steep-slope, or wetland conditions, keep those approvals and monitoring records alongside the construction inspection log. Early booking matters when a specialist or third-party inspector must witness work before it is covered." },
+  ],
+  "field-inspection-software-new-york": [
+    { title: "State and New York City inspection pathways", content: "New York State’s Uniform Fire Prevention and Building Code is generally administered locally, while New York City has its own code and Department of Buildings processes. Identify the exact city, town, village, or NYC agency, code path, permit number, approved documents, and inspection appointment method. Common checkpoints include foundations, structural frame, fire-resistance and firestopping, MEP rough-in, energy measures, accessibility, and final sign-off. In New York City, façade safety and periodic inspection programs may apply to covered buildings; outside the city, façade obligations and local programs differ. Keep building age, occupancy, height, and applicable program status with the inspection plan rather than assuming Local Law 11 applies statewide." },
+    { title: "Dense sites, winter work, and occupied buildings", content: "New York projects range from dense high-rise renovations with limited street staging to suburban campuses and upstate infrastructure. Urban inspections need floor, room, column line, and tenant-area references because multiple trades may work above occupied spaces. Cold weather, freeze-thaw, snow, coastal storms, and wind can affect concrete placement, façade access, roofing, excavation, and temporary protections. Document public protection, access constraints, adjacent property conditions, and the work area before and after a repair. For façade or envelope items, tie each observation to an elevation and floor band; for interior work, record room and grid to support rapid reinspection." },
+    { title: "Example: façade observation on an occupied tower", content: "A property team records a loose-looking masonry joint from a planned façade inspection, identifying the elevation, floor range, access method, date, and overview/detail photographs. The observation is routed to the qualified façade professional for assessment and any required filing or repair direction. After repair, the record links the same area to the follow-up inspection. The software record supports traceability; it does not classify the condition as safe or satisfy a statutory inspection by itself. Confirm current code, filing, periodic inspection, permit, and acceptance requirements with the New York City or local authority responsible for the property." },
+  ],
+  "field-inspection-software-massachusetts": [
+    { title: "780 CMR and local building departments", content: "Massachusetts building permitting and code enforcement involve the state building-code framework and municipal building officials. Confirm the current 780 CMR edition, the local building department’s application and inspection process, and any separate fire, plumbing, electrical, utility, wetlands, or conservation approvals. Common field stages include excavation and footing, foundation, framing, insulation, fire protection, rough MEP, energy details, accessibility, and final occupancy review. Historic-district and local zoning requirements can add reviews that are distinct from building-code inspection. For public, institutional, and high-occupancy facilities, plan for system testing and documentation as well as visible construction checks." },
+    { title: "Coastal weather, freeze-thaw, and specialized buildings", content: "Massachusetts projects contend with snow, freeze-thaw cycles, wind-driven rain, coastal flooding, salt exposure, and older building stock. Inspect the continuity of air and water barriers, roof transitions, below-grade moisture controls, masonry repair, and corrosion protection while details remain accessible. Boston and Cambridge projects can also involve dense streets, occupied neighbors, phased access, and complex laboratory or healthcare fit-outs; these require coordination of firestopping, penetrations, pressure relationships, and commissioning evidence. Record the room, floor, grid, assembly, material submittal, and applicable detail so each observation can be checked by the right discipline." },
+    { title: "Example: laboratory fit-out close-in", content: "Before closing a laboratory ceiling, the team records firestop locations, service penetrations, access panel coordination, and the drawing revision for each affected room. A reviewer flags one unsealed penetration; the contractor corrects it, uploads a detail photo, and the inspector logs the recheck and release. This creates a useful chain from requirement to installed condition without claiming that a photo proves system performance. Verify current code editions, permit and inspection steps, local amendments, and any coastal or wetlands approvals with the municipality and relevant authority." },
+    { title: "Existing-building and specialty work", content: "Renovations in older Boston-area buildings may uncover concealed framing, masonry, or service conditions that differ from the permit set. Log the discovery before it is altered, identify the affected room and assembly, and route it to the designer and building official. For laboratories and healthcare spaces, track commissioning, alarm testing, and system balancing as distinct deliverables so construction observations are not mistaken for final operational verification." },
+  ],
+  "field-inspection-software-sydney": [
+    { title: "NSW approvals and critical-stage certification", content: "In Sydney, building work can involve council development consent or a complying-development pathway, construction documentation, and a principal certifier appointed for the work. The certifier’s inspection schedule and approval conditions determine critical stages; missed inspections can affect the ability to obtain an occupation certificate. Confirm the applicable National Construction Code edition, approved plans, consent conditions, certifier appointment, mandatory inspection points, and evidence required before work starts. Depending on the building and scope, checks may cover excavation, footings, structural frame, waterproofing, fire systems, services, accessibility, and final completion. Keep certificates and inspection records together with the approved version of plans." },
+    { title: "Dense urban logistics and coastal exposure", content: "Sydney projects often combine tight sites, high-rise residential or commercial work, traffic and pedestrian interfaces, strata buildings, and constrained deliveries. Coastal air, intense rain, heat, and storm events can affect waterproofing, façade interfaces, corrosion protection, drainage, and temporary works. For apartments and mixed-use developments, record floor, unit, grid, façade elevation, and common-property boundary so defects and inspection holds are assigned correctly. Waterproofing and fire-stopping evidence is especially useful before finishes conceal the work. In bushfire-prone fringe areas, planning and construction requirements may add site-specific controls that need to be checked against the project approval." },
+    { title: "Example: waterproofing before tile installation", content: "At a multi-unit project, the site lead records the bathroom, balcony, substrate condition, membrane batch, upturns, penetrations, and test result before tile installation. The certifier’s scheduled inspection is logged separately from the contractor’s quality check. A missed detail is corrected and rechecked while accessible, with the record linked to the approved plan and unit. This helps the builder coordinate repeatable evidence across floors; it does not replace the appointed certifier’s role. Verify current NCC, NSW planning, certification, and inspection requirements with the relevant council, principal certifier, and authority." },
+    { title: "Record access and public-space interfaces", content: "For a city-centre project, include delivery access, pedestrian protection, temporary hoarding, scaffold or roadway occupation approvals, and inspection windows in the daily plan. Photo records should distinguish public-facing temporary works from permanent building work and identify who is responsible for each. This is especially useful when several subcontractors share a narrow frontage or when weather interrupts a scheduled façade or waterproofing inspection." },
+  ],
+  "field-inspection-software-tennessee": [
+    { title: "State and local permit coordination", content: "Tennessee projects should identify which inspections are handled by the state and which are administered by a city or county, then confirm the permit scope and current code path for that site. The Tennessee State Fire Marshal’s Office has building and fire-safety responsibilities for specified occupancies and programs; local authorities may handle other building permits and inspections. Before work begins, record the address, authority, permit number, approved documents, inspection request process, and required fire, electrical, plumbing, environmental, or utility reviews. Typical checkpoints include foundation, framing, fire-resistance, MEP rough-in, energy measures, life-safety systems, and final occupancy. Do not infer jurisdiction from a project’s mailing address alone." },
+    { title: "Heat, storms, slopes, and river corridors", content: "Tennessee’s humid summers, heavy rain, severe thunderstorms, occasional tornadoes, and varied terrain create different field risks across the state. Mountain and foothill sites can require attention to slope stability, retaining systems, drainage, and access; river and low-lying areas can face flood exposure. Heat and humidity influence worker planning and material handling, while storm water can rapidly change excavation conditions. Inspection notes should record weather, site access, drainage, slope or retaining-wall location, and any limits on visibility. For industrial and logistics projects, document equipment bases, overhead systems, fire protection, and commissioning interfaces by asset tag and grid." },
+    { title: "Example: stormwater and foundation hold point", content: "After a storm, a crew finds runoff entering an open footing excavation near a sloped access road. The supervisor records the area and weather, keeps the crew clear until conditions are reviewed, and routes the issue to the responsible geotechnical or civil professional. The team documents dewatering or stabilization work and obtains the required inspection before concrete placement. A field log helps preserve the sequence but does not establish that the excavation is safe. Verify current permit, code, stormwater, and inspection requirements with the responsible state or local authority." },
+    { title: "Industrial and utility inspection records", content: "For energy, manufacturing, and distribution sites, inspection plans often span structural work, electrical equipment, fire protection, piping, and operational readiness. Use consistent equipment IDs and work-package references; note when a system is energized or a work area is released. Keep pressure tests, material certifications, and commissioning results attached to the corresponding field records so a reviewer can follow the asset from installation through turnover." },
+  ],
+  "field-inspection-software-abu-dhabi": [
+    { title: "Permits, approvals, and inspection roles", content: "Abu Dhabi construction projects can involve Department of Municipalities and Transport and municipality processes, approved development plans, and project-specific consultant, contractor, and authority roles. Confirm the current permit route and platform, approved drawings, applicable Abu Dhabi codes and circulars, inspection stages, and any utility, civil-defence, environmental, or master-developer approvals. Typical field checks include foundations and reinforcement, structural concrete or steel, waterproofing, fire and life-safety systems, MEP installations, façade interfaces, and final readiness. Work on government, oil and gas, and major development sites may have additional owner or sector procedures. Keep the authority’s inspection release distinct from internal quality sign-off." },
+    { title: "Heat, dust, coastal air, and active megaprojects", content: "High temperatures, intense sun, dust, occasional heavy rain, saline coastal air, and large logistics footprints shape field inspections in Abu Dhabi. Plan work and inspection timing around site heat controls and project rules; document conditions that affect materials, visibility, equipment, and worker access. Coastal and island developments need careful attention to corrosion protection, waterproofing, façade anchorage, and service penetrations. On large mixed-use or energy projects, location coding by plot, building, level, grid, and asset is essential because similar structures may proceed in parallel. Photograph both the detail and its wider context, and connect the record to the approved drawing and inspection request." },
+    { title: "Example: coastal podium waterproofing", content: "Before a podium deck is covered, the quality lead records the substrate, drain locations, upstands, membrane system, weather conditions, and approved material submittal. The appointed reviewer logs the scheduled hold point; a defect at one drain is corrected and rechecked before protection layers proceed. The evidence helps coordinate contractors and consultants across the work package but is not an authority approval. Verify current permit procedures, technical standards, inspection responsibilities, and acceptance requirements with DMT, the relevant municipality, and the project’s appointed professionals." },
+    { title: "Multi-package evidence control", content: "For a large development, keep plot, building, floor, grid, and contractor fields mandatory so an inspection result cannot be detached from its work package. Record the drawing or model revision and the person who reviewed each hold point. This becomes particularly useful where enabling works, utilities, public realm, and vertical construction progress simultaneously and different consultants or authorities inspect separate scopes." },
+  ],
+  "field-inspection-software-riyadh": [
+    { title: "Saudi Building Code and municipal licensing", content: "Riyadh projects should be planned against the applicable Saudi Building Code system, current municipal licensing procedures, approved engineering plans, and project-specific authority conditions. Confirm the relevant permit and inspection pathway with the municipal body and identify the building official, supervising designer, contractor, and any approved inspection body assigned to the project. Typical checkpoints can include site preparation, foundations, concrete and reinforcement, structural systems, fire protection, building services, energy and envelope details, and occupancy readiness. The applicable code edition and scope depend on the project and current implementation rules, so retain the exact code references and approved drawing revisions used by the team. Keep third-party inspection reports and authority records linked but distinct." },
+    { title: "Heat, dust, and large-site coordination", content: "Riyadh’s extreme summer heat, dust, windblown sand, and rapid development create demanding conditions for concrete work, excavation, façade installation, equipment commissioning, and worker access. Large campuses and giga-project packages may have multiple contractors working across separated plots; consistent building, zone, level, grid, and asset identifiers prevent findings from being assigned to the wrong team. Inspect concrete placement and curing records, temporary works, rebar before pour, waterproofing, fire systems, and façade anchors at defined hold points. Record the weather and visibility conditions when they affect inspection quality, and route technical questions to the qualified designer or authority rather than infer acceptance from visual appearance." },
+    { title: "Example: pre-pour reinforcement review", content: "On a Riyadh commercial project, a field engineer logs the plot, grid, foundation element, approved revision, reinforcement sizes, cover, embeds, and inspection request before a scheduled pour. A misplaced sleeve is corrected and photographed with a scale; the responsible reviewer records the recheck before concrete placement. This creates an auditable handoff between contractor quality control and required inspection. It does not replace supervision or statutory approval. Verify current Saudi Building Code editions, municipal permit conditions, inspection-body requirements, and acceptance criteria with the competent authority and project professionals." },
+    { title: "Document readiness across large sites", content: "Where packages overlap, align each record to the package boundary, consultant, contractor, inspection body, and approval status. Record concrete delivery and test references with the pour location, and keep façade, fire, and MEP inspections attached to their separate approved details. A shared location convention reduces duplicate reports and helps project controls see which work is actually ready for the next trade." },
+  ],
+};
+
+for (const [slug, sections] of Object.entries(REGIONAL_GUIDANCE)) {
+  LOCATION_DATA[slug].regionalGuidance = sections;
+}
+
+const REGIONAL_FAQS: Record<string, LocationData["faqs"]> = {
+  "field-inspection-software-illinois": [
+    { question: "Who determines the required inspections for an Illinois project?", answer: "The authority having jurisdiction and the approved permit documents determine the applicable inspections. Identify the local building department and any separate trade or fire authorities for the project." },
+    { question: "Does one Illinois checklist apply statewide?", answer: "No. Use the applicable state code framework together with local requirements, project approvals, and the authority’s current inspection procedures." },
+  ],
+  "field-inspection-software-michigan": [
+    { question: "Are all Michigan construction inspections handled by one agency?", answer: "No. Enforcement responsibility can vary by code discipline and jurisdiction. Confirm the enforcing agency for each permit and trade." },
+    { question: "What should winter inspection records include?", answer: "Record the work location, weather and temperature conditions when relevant, protection measures, test results, and the responsible reviewer." },
+  ],
+  "field-inspection-software-florida": [
+    { question: "Does the Florida Building Code replace local permitting?", answer: "No. Local authorities administer many permits and inspections and may have site-specific requirements. Confirm the project’s authority and permit conditions." },
+    { question: "What evidence helps with storm-exposed work?", answer: "Use location-tagged photos, product and drawing references, inspection results, and dated notes before and after the relevant work or event." },
+  ],
+  "field-inspection-software-washington": [
+    { question: "Should Washington inspection plans include local requirements?", answer: "Yes. Confirm the city or county authority, applicable state code edition, local provisions, permit conditions, and any critical-area approvals." },
+    { question: "How can teams document concealed envelope work?", answer: "Capture the exact elevation and assembly, approved detail, date, photos before cover-up, and the reviewer’s inspection disposition." },
+  ],
+  "field-inspection-software-new-york": [
+    { question: "Does New York City follow the same building-code process as the rest of New York State?", answer: "New York City has its own code and agency processes. Confirm the applicable authority for the project address." },
+    { question: "Does Local Law 11 apply across New York State?", answer: "No. New York City façade requirements apply to covered buildings under that city program; verify applicability with the responsible authority and qualified façade professional." },
+  ],
+  "field-inspection-software-massachusetts": [
+    { question: "Who schedules building inspections in Massachusetts?", answer: "The local building department and project approval determine the process. Confirm the current code edition, inspection stages, and any separate local approvals." },
+    { question: "Do coastal projects need additional review?", answer: "They may need additional local or state environmental and flood-related approvals. Confirm requirements for the site with the responsible authorities." },
+  ],
+  "field-inspection-software-sydney": [
+    { question: "Who sets critical-stage inspections in Sydney?", answer: "The approved documents and appointed principal certifier establish the project’s required inspection stages. Confirm the schedule before work can be concealed." },
+    { question: "What happens if a required inspection is missed?", answer: "The certifier may need to assess and report the missed stage, which can affect certification. Contact the appointed certifier for the project-specific process." },
+  ],
+  "field-inspection-software-tennessee": [
+    { question: "Does Tennessee use the same permitting authority statewide?", answer: "No. State and local responsibilities vary by project type and location. Confirm the responsible authority for each permit and inspection." },
+    { question: "What should teams record after a storm affects a site?", answer: "Record locations, visible conditions, weather, access limits, protective actions, and referrals to qualified professionals; do not infer structural safety from photos." },
+  ],
+  "field-inspection-software-abu-dhabi": [
+    { question: "Where should teams confirm Abu Dhabi building permit steps?", answer: "Confirm the current process with DMT or the relevant municipality and the project’s appointed consultant or authority contacts." },
+    { question: "How should teams handle heat-sensitive site work?", answer: "Follow current worker-safety requirements and project heat procedures, and record relevant conditions and controls with the inspection evidence." },
+  ],
+  "field-inspection-software-riyadh": [
+    { question: "Which code should a Riyadh project inspection reference?", answer: "Use the current Saudi Building Code edition and the project’s approved plans and permit conditions; confirm applicability with the competent authority." },
+    { question: "Can a field photo replace a required inspection?", answer: "No. Photos can support traceability, but required supervision, testing, inspection, and authority approvals must follow the applicable project process." },
+  ],
+};
+
+for (const [slug, faqs] of Object.entries(REGIONAL_FAQS)) {
+  LOCATION_DATA[slug].faqs = faqs;
+}

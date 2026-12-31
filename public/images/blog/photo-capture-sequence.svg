@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Standard construction photo capture sequence: context wide shot, location label, work in progress, detail close-up, issue or change log">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="0.55" stop-color="#101c33"/>
+      <stop offset="1" stop-color="#12203b"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#182a44"/>
+      <stop offset="1" stop-color="#111e32"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#1e3a5f"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="1100" cy="80" r="180" fill="#3b82f6" opacity="0.10"/>
+  <circle cx="80" cy="630" r="170" fill="#22d3ee" opacity="0.07"/>
+
+  <rect x="64" y="46" width="242" height="34" rx="17" fill="#16324f"/>
+  <text x="80" y="68" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="#7dd3fc">SPACECAPTURE FIELD GUIDE</text>
+  <text x="64" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="42" font-weight="800" fill="#f1f5f9">Standard photo capture sequence</text>
+  <text x="64" y="168" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#94a3b8">Same angle, same label, every visit</text>
+
+  <!-- 5 frame cards -->
+  <g>
+    <rect x="59" y="210" width="196" height="310" rx="18" fill="url(#card)" stroke="#2b4567"/>
+    <rect x="77" y="230" width="160" height="106" rx="10" fill="#0d1728" stroke="#2f4a6d"/>
+    <rect x="88" y="242" width="138" height="82" rx="6" fill="url(#sky)" opacity="0.55"/>
+    <rect x="98" y="286" width="42" height="38" fill="#94a3b8" opacity="0.75"/>
+    <rect x="146" y="268" width="30" height="56" fill="#cbd5e1" opacity="0.65"/>
+    <rect x="182" y="296" width="34" height="28" fill="#e2e8f0" opacity="0.55"/>
+    <circle cx="120" cy="262" r="10" fill="#fde68a" opacity="0.85"/>
+    <circle cx="95" cy="247" r="18" fill="url(#accent)"/>
+    <text x="95" y="254" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" fill="#081226">1</text>
+    <text x="82" y="374" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#f1f5f9">Context wide shot</text>
+    <text x="82" y="402" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">Show the room, grid,</text>
+    <text x="82" y="421" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">elevation, or larger</text>
+    <text x="82" y="440" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">area.</text>
+    <text x="82" y="484" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#7dd3fc">ORIENTATION</text>
+  </g>
+
+  <g>
+    <rect x="280" y="210" width="196" height="310" rx="18" fill="url(#card)" stroke="#2b4567"/>
+    <rect x="298" y="230" width="160" height="106" rx="10" fill="#0d1728" stroke="#2f4a6d"/>
+    <rect x="309" y="242" width="138" height="82" rx="6" fill="#17283f"/>
+    <rect x="322" y="256" width="112" height="22" rx="4" fill="#94a3b8" opacity="0.35"/>
+    <rect x="322" y="286" width="76" height="9" rx="4" fill="#cbd5e1" opacity="0.45"/>
+    <rect x="322" y="302" width="54" height="9" rx="4" fill="#cbd5e1" opacity="0.3"/>
+    <circle cx="316" cy="247" r="18" fill="url(#accent)"/>
+    <text x="316" y="254" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" fill="#081226">2</text>
+    <text x="303" y="374" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#f1f5f9">Location label</text>
+    <text x="303" y="402" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">Capture the room, grid,</text>
+    <text x="303" y="421" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">sign, or asset ID in</text>
+    <text x="303" y="440" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">the frame.</text>
+    <text x="303" y="484" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#7dd3fc">PLACE IT</text>
+  </g>
+
+  <g>
+    <rect x="501" y="210" width="196" height="310" rx="18" fill="url(#card)" stroke="#2b4567"/>
+    <rect x="519" y="230" width="160" height="106" rx="10" fill="#0d1728" stroke="#2f4a6d"/>
+    <rect x="530" y="242" width="138" height="82" rx="6" fill="#1a2b42"/>
+    <rect x="544" y="292" width="54" height="20" fill="#64748b" opacity="0.7"/>
+    <rect x="604" y="270" width="22" height="42" fill="#94a3b8" opacity="0.55"/>
+    <rect x="632" y="280" width="26" height="32" fill="#cbd5e1" opacity="0.45"/>
+    <path d="M544 262 h112" stroke="#22d3ee" stroke-width="3" stroke-dasharray="7 6" opacity="0.8"/>
+    <circle cx="537" cy="247" r="18" fill="url(#accent)"/>
+    <text x="537" y="254" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" fill="#081226">3</text>
+    <text x="524" y="374" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#f1f5f9">Work in progress</text>
+    <text x="524" y="402" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">Record the stage before</text>
+    <text x="524" y="421" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">it is covered, including</text>
+    <text x="524" y="440" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">date and area.</text>
+    <text x="524" y="484" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#7dd3fc">PROGRESS</text>
+  </g>
+
+  <g>
+    <rect x="722" y="210" width="196" height="310" rx="18" fill="url(#card)" stroke="#2b4567"/>
+    <rect x="740" y="230" width="160" height="106" rx="10" fill="#0d1728" stroke="#2f4a6d"/>
+    <rect x="751" y="242" width="138" height="82" rx="6" fill="#15253c"/>
+    <path d="M786 270 l34 34 M820 270 l-34 34" stroke="#f87171" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+    <circle cx="803" cy="287" r="26" fill="none" stroke="#fbbf24" stroke-width="3" stroke-dasharray="6 5"/>
+    <circle cx="758" cy="247" r="18" fill="url(#accent)"/>
+    <text x="758" y="254" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" fill="#081226">4</text>
+    <text x="745" y="374" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#f1f5f9">Detail close-up</text>
+    <text x="745" y="402" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">Document defects and</text>
+    <text x="745" y="421" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">concealed conditions</text>
+    <text x="745" y="440" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">with scale when needed.</text>
+    <text x="745" y="484" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#7dd3fc">EVIDENCE</text>
+  </g>
+
+  <g>
+    <rect x="943" y="210" width="198" height="310" rx="18" fill="url(#card)" stroke="#22d3ee"/>
+    <rect x="961" y="230" width="162" height="106" rx="10" fill="#0d1728" stroke="#2f4a6d"/>
+    <rect x="972" y="242" width="140" height="82" rx="6" fill="#15253c"/>
+    <rect x="986" y="256" width="66" height="10" rx="5" fill="#7dd3fc" opacity="0.75"/>
+    <rect x="986" y="276" width="108" height="8" rx="4" fill="#94a3b8" opacity="0.55"/>
+    <rect x="986" y="292" width="88" height="8" rx="4" fill="#94a3b8" opacity="0.45"/>
+    <rect x="986" y="308" width="52" height="8" rx="4" fill="#22d3ee" opacity="0.65"/>
+    <circle cx="978" cy="247" r="18" fill="url(#accent)"/>
+    <text x="978" y="254" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" fill="#081226">5</text>
+    <text x="966" y="374" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#f1f5f9">Link &amp; log it</text>
+    <text x="966" y="402" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">Attach the image to a</text>
+    <text x="966" y="421" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">report, inspection, or</text>
+    <text x="966" y="440" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">task with a caption.</text>
+    <text x="966" y="484" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#7dd3fc">RETRIEVABLE</text>
+  </g>
+
+  <!-- footer -->
+  <rect x="59" y="548" width="1082" height="72" rx="16" fill="#0f2138" stroke="#1f3a5c"/>
+  <rect x="59" y="548" width="8" height="72" rx="4" fill="url(#accent)"/>
+  <text x="90" y="580" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#7dd3fc">Keep the original image unchanged</text>
+  <text x="90" y="604" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#c3d0e2">Wide shot, location, progress, detail, then connect the photo to location, date, and work item.</text>
+</svg>

@@ -1,8 +1,11 @@
 import React from 'react';
+import Image from 'next/image';
 
 import { RelatedPosts } from '@/components/blog/RelatedPosts';
+import BlogMediaGallery from '@/components/blog/BlogMediaGallery';
 import { ArrowLeft, Clock, Calendar, User } from 'lucide-react';
 import Link from 'next/link';
+import { articleImages, blogMedia, type BlogMediaCollection } from '@/lib/blog-data';
 
 interface BlogPostLayoutProps {
   title: string;
@@ -13,8 +16,10 @@ interface BlogPostLayoutProps {
   category?: string;
   description?: string;
   url?: string;
+  slug?: string;
   dateModified?: string;
   keywords?: string[];
+  media?: BlogMediaCollection;
   children: React.ReactNode;
 }
 
@@ -32,19 +37,24 @@ export const BlogPostLayout = ({
   category = 'AI in Construction',
   description,
   url,
+  slug: suppliedSlug,
   dateModified,
   keywords = [],
+  media,
   children
 }: BlogPostLayoutProps) => {
   const schemaPublishDate = toSchemaDate(publishDate);
   const schemaModifiedDate = dateModified ? toSchemaDate(dateModified) : undefined;
+  const slug = suppliedSlug ?? url?.split('/').filter(Boolean).at(-1) ?? '';
+  const image = articleImages[slug] ?? '/images/construction.webp';
+  const postMedia = media ?? blogMedia[slug];
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: title,
     description: description || subtitle || title,
     ...(url ? { mainEntityOfPage: { '@type': 'WebPage', '@id': url } } : {}),
-    image: ['https://spacecapture.ai/images/og-image.jpg'],
+    image: [image.startsWith('http') ? image : `https://spacecapture.ai${image}`],
     ...(schemaPublishDate ? { datePublished: schemaPublishDate } : {}),
     ...(schemaModifiedDate ? { dateModified: schemaModifiedDate } : {}),
     author: {
@@ -110,6 +120,16 @@ export const BlogPostLayout = ({
 
         {/* Post Content */}
         <div className="container mx-auto max-w-[900px] px-4 -mt-8 relative z-20">
+             <div className="relative mb-6 aspect-[16/8] overflow-hidden rounded-2xl border border-white/20 bg-slate-200 shadow-xl">
+                <Image
+                  src={image}
+                  alt={title}
+                  fill
+                  priority
+                  sizes="(max-width: 900px) 100vw, 900px"
+                  className="object-cover"
+                />
+             </div>
              <div className="bg-white rounded-2xl shadow-xl p-8 md:p-12 mb-20 border border-slate-100">
                 
                 {/* Back Link */}
@@ -122,6 +142,8 @@ export const BlogPostLayout = ({
                 <article className="prose prose-lg prose-slate max-w-none prose-headings:font-bold prose-h2:text-2xl prose-h2:mt-12 prose-h2:mb-6 prose-p:leading-relaxed prose-a:text-indigo-600 hover:prose-a:text-indigo-700">
                     {children}
                 </article>
+
+                {postMedia && <BlogMediaGallery media={postMedia} />}
 
                 {/* Article Footer CTA - Contextual */}
                 <div className="mt-16 bg-slate-50 rounded-xl p-8 border border-slate-100">

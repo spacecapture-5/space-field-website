@@ -113,6 +113,15 @@ export default function Page() {
         </p>
       </section>
 
+      <section className="mb-12 rounded-xl border border-slate-200 p-6">
+        <h2 className="text-xl font-bold text-slate-900">Explore local inspection planning</h2>
+        <p className="mt-2 text-slate-700">
+          Review regional project considerations for <Link href="/locations/field-inspection-software-new-york" className="text-indigo-700 underline">New York</Link>,{' '}
+          <Link href="/locations/field-inspection-software-florida" className="text-indigo-700 underline">Florida</Link>, and{' '}
+          <Link href="/locations/field-inspection-software-illinois" className="text-indigo-700 underline">Illinois</Link>. Confirm current permit and inspection requirements with the authority responsible for each project.
+        </p>
+      </section>
+
       <FaqSection items={faqs} />
     </SeoLandingPage>
   );

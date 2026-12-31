@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="What drives inspection software pricing: Seat or project pricing, Platform &amp; modules, Onboarding &amp; training, Storage &amp; media, Integrations &amp; API, Hidden costs, ROI calculation">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="0.55" stop-color="#101b34"/>
+      <stop offset="1" stop-color="#141d3c"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#17263f"/>
+      <stop offset="1" stop-color="#111c31"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="1090" cy="70" r="190" fill="#3b82f6" opacity="0.10"/>
+  <circle cx="90" cy="620" r="170" fill="#22d3ee" opacity="0.08"/>
+
+  <rect x="64" y="40" width="242" height="34" rx="17" fill="#1d3557"/>
+  <text x="80" y="62" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="#7dd3fc">SPACECAPTURE FIELD GUIDE</text>
+  <text x="64" y="116" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="800" fill="#f1f5f9">What drives inspection software pricing</text>
+  <text x="64" y="148" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#94a3b8">The cost factors behind 2026 quotes and how to compare them</text>
+
+    <rect x="59" y="180" width="256" height="180" rx="16" fill="url(#card)" stroke="#33406b"/>
+  <circle cx="92" cy="214" r="19" fill="url(#accent)"/>
+  <text x="92" y="220" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#081226">1</text>
+    <text x="80" y="262" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#f1f5f9">Seat or project pricing</text>
+    <text x="80" y="288" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">Per-user licenses versus</text>
+    <text x="80" y="308" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">per-active-project plans.</text>
+  <rect x="333" y="180" width="256" height="180" rx="16" fill="url(#card)" stroke="#33406b"/>
+  <circle cx="366" cy="214" r="19" fill="url(#accent)"/>
+  <text x="366" y="220" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#081226">2</text>
+    <text x="354" y="262" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#f1f5f9">Platform &amp; modules</text>
+    <text x="354" y="288" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">AI detection, 360 capture,</text>
+    <text x="354" y="308" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">offline mode, and reports.</text>
+  <rect x="607" y="180" width="256" height="180" rx="16" fill="url(#card)" stroke="#33406b"/>
+  <circle cx="640" cy="214" r="19" fill="url(#accent)"/>
+  <text x="640" y="220" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#081226">3</text>
+    <text x="628" y="262" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#f1f5f9">Onboarding &amp; training</text>
+    <text x="628" y="288" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">Setup, form configuration, and</text>
+    <text x="628" y="308" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">crew rollout support.</text>
+  <rect x="881" y="180" width="260" height="180" rx="16" fill="url(#card)" stroke="#33406b"/>
+  <circle cx="914" cy="214" r="19" fill="url(#accent)"/>
+  <text x="914" y="220" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#081226">4</text>
+    <text x="902" y="262" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#f1f5f9">Storage &amp; media</text>
+    <text x="902" y="288" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">Photos, videos, and 360 captures</text>
+    <text x="902" y="308" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">retained per project.</text>
+  <rect x="59" y="384" width="336" height="166" rx="16" fill="url(#card)" stroke="#33406b"/>
+  <circle cx="92" cy="418" r="19" fill="url(#accent)"/>
+  <text x="92" y="424" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#081226">5</text>
+    <text x="80" y="466" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#f1f5f9">Integrations &amp; API</text>
+    <text x="80" y="492" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">Sync with BIM, schedule, document, and ERP</text>
+    <text x="80" y="512" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">systems.</text>
+  <rect x="413" y="384" width="336" height="166" rx="16" fill="url(#card)" stroke="#33406b"/>
+  <circle cx="446" cy="418" r="19" fill="url(#accent)"/>
+  <text x="446" y="424" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#081226">6</text>
+    <text x="434" y="466" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#f1f5f9">Hidden costs</text>
+    <text x="434" y="492" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">Extra admins, custom forms, overages, and</text>
+    <text x="434" y="512" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">add-ons.</text>
+  <rect x="767" y="384" width="374" height="166" rx="16" fill="url(#card)" stroke="#22d3ee"/>
+  <circle cx="800" cy="418" r="19" fill="url(#accent)"/>
+  <text x="800" y="424" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#081226">7</text>
+    <text x="788" y="466" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#f1f5f9">ROI calculation</text>
+    <text x="788" y="492" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">Rework avoided plus inspection hours saved</text>
+    <text x="788" y="512" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a9b8cf">each month.</text>
+
+  <rect x="59" y="580" width="1082" height="56" rx="14" fill="#0f2138" stroke="#1f3a5c"/>
+  <rect x="59" y="580" width="8" height="56" rx="4" fill="url(#accent)"/>
+  <text x="90" y="606" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#7dd3fc">Compare total cost of ownership, not the sticker price</text>
+  <text x="90" y="626" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#c3d0e2">Licenses · Modules · Media storage · Onboarding · Support · Measured savings</text>
+</svg>

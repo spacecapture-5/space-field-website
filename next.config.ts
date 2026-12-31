@@ -24,6 +24,11 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       { protocol: "https", hostname: "flagcdn.com" },
       { protocol: "https", hostname: "upload.wikimedia.org" },
+      {
+        protocol: "https",
+        hostname: "images.unsplash.com",
+        pathname: "/**",
+      },
     ],
   },
   async headers() {
@@ -48,6 +53,16 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      {
+        source: '/&',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/\\$',
+        destination: '/',
+        permanent: true,
+      },
       {
         source: '/blogs',
         destination: '/blog',
@@ -106,6 +121,11 @@ const nextConfig: NextConfig = {
       {
         source: '/alternatives/iauditor',
         destination: '/alternatives/safetyculture',
+        permanent: true,
+      },
+      {
+        source: '/alternatives/planradar',
+        destination: '/compare/planradar',
         permanent: true,
       },
     ];

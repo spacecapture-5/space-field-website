@@ -236,6 +236,11 @@ export default function Footer() {
 
         {/* Global Locations */}
         <div className="pt-8 border-t border-slate-800">
+          <div className="mb-8">
+            <FooterLink href="/locations" className="text-blue-400 font-bold flex items-center gap-2">
+              Browse all inspection locations <ArrowRight className="w-3 h-3" />
+            </FooterLink>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
 
             {/* Singapore */}
