@@ -852,6 +852,12 @@ export default function Navbar() {
                   </div>
                 );
               })}
+              <Link
+                href="/tools"
+                className="rounded-lg px-2 py-2 text-sm font-semibold text-gray-700 transition-colors hover:text-purple-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-600"
+              >
+              Tools
+              </Link>
             </nav>
 
                 {/* Desktop: Contact & Actions */}
@@ -1089,6 +1095,13 @@ export default function Navbar() {
                 onClick={() => setIsMenuOpen(false)}
               >
                 Home
+              </Link>
+              <Link
+                href="/tools"
+                className="block border-b border-gray-200 py-3 text-lg font-medium text-gray-700 transition-colors hover:text-purple-600 cursor-pointer"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Free Tools
               </Link>
               {navGroups.map((group) => (
                 <details key={group.label} className="group border-b border-gray-200">

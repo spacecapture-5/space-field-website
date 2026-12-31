@@ -12,7 +12,10 @@ import {
     ArrowLeftRight,
     BrickWall,
     Home,
-    Mountain
+    Mountain,
+    ClipboardList,
+    SquarePen,
+    FileText
 } from 'lucide-react';
 
 const ALL_TOOLS = [
@@ -81,7 +84,19 @@ const ALL_TOOLS = [
         href: "/tools/unit-converter",
         icon: ArrowLeftRight,
         color: "cyan"
-    }
+    },
+    {
+        name: "Construction Project Tracker",
+        href: "/tools/construction-project-tracker",
+        icon: ClipboardList,
+        color: "blue"
+    },
+    {
+        name: "Construction Whiteboard",
+        href: "/tools/construction-whiteboard",
+        icon: SquarePen,
+        color: "indigo"
+    },
 ];
 
 const COLORS = {

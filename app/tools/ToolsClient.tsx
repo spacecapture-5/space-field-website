@@ -17,7 +17,10 @@ import {
     Mountain,
     Sparkles,
     Shield,
-    Globe
+    Globe,
+    ClipboardList,
+    SquarePen,
+    FileText
 } from 'lucide-react';
 import CallToAction from '@/components/CallToAction';
 
@@ -98,7 +101,21 @@ const TOOLS = [
         href: "/tools/unit-converter",
         icon: ArrowLeftRight,
         color: "cyan"
-    }
+    },
+    {
+        name: "Construction Project Tracker",
+        description: "Track project progress, assign site tasks, and monitor pending inspections.",
+        href: "/tools/construction-project-tracker",
+        icon: ClipboardList,
+        color: "blue"
+    },
+    {
+        name: "Construction Whiteboard",
+        description: "Sketch site notes, shapes, text, and sticky notes on a free online whiteboard.",
+        href: "/tools/construction-whiteboard",
+        icon: SquarePen,
+        color: "indigo"
+    },
 ];
 
 const COLORS = {
@@ -119,8 +136,8 @@ export default function ToolsClient() {
     const [query, setQuery] = useState('');
     const [category, setCategory] = useState('All tools');
     const categories = ['All tools', 'Materials', 'Cost & ROI', 'Drawings', 'Field & Conversion'];
-    const getCategory = (href: string) => href.includes('unit-converter') ? 'Field & Conversion' :
-        href.includes('cad-viewer') ? 'Drawings' :
+    const getCategory = (href: string) => href.includes('unit-converter') || href.includes('construction-project-tracker') || href.includes('construction-pdf-manager') ? 'Field & Conversion' :
+        href.includes('cad-viewer') || href.includes('whiteboard') ? 'Drawings' :
         /construction-cost|labor-cost|switching|rework/.test(href) ? 'Cost & ROI' : 'Materials';
     const visibleTools = TOOLS.filter(tool =>
         (category === 'All tools' || getCategory(tool.href) === category) &&

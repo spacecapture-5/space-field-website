@@ -9,8 +9,9 @@ const TOOLS = [
     { name: "Free Online CAD Viewer", description: "View and share DWG/DXF files instantly in your browser without software." },
     { name: "Labor Cost Calculator", description: "Determine true labor burden, overhead, and markup for your workforce." },
     { name: "Paint Calculator", description: "Estimate gallons of paint needed based on wall area and coverage rates." },
-    { name: "Switching Calculator", description: "Utility tool for calculating electrical switching and load distributions." }
-];
+    { name: "Switching Calculator", description: "Utility tool for calculating electrical switching and load distributions." },
+    { name: "Construction Project Tracker", description: "Track construction project progress, assign site tasks to supervisors, and monitor pending inspections." },
+    { name: "Construction Whiteboard", description: "Sketch site notes, shapes, text, and sticky notes on a free online whiteboard." },];
 
 export const metadata: Metadata = {
     title: 'Free Construction Tools & Calculators',
